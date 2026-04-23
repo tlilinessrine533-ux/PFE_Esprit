@@ -44,10 +44,11 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import org.springframework.web.server.ResponseStatusException;
 
+
 @Service
 @RequiredArgsConstructor
 public class AcademicAssistantService {
-
+    private final WebsiteKnowledgeService websiteKnowledgeService;
     private static final Pattern SUPERVISION_DECLARATION_PATTERN = Pattern.compile(
         "(encadre|encadrer|encadre\\s+|supervised)\\s+(\\d+)\\s+(pfe|these|theses|memoire|memoires)"
     );
@@ -65,48 +66,225 @@ public class AcademicAssistantService {
     private final DashboardService dashboardService;
     private final AcademicAssistantProperties assistantProperties;
 
-    @Transactional(readOnly = true)
-    public AssistantChatResponse chat(String currentUserEmail, AssistantChatRequest request) {
-        User currentUser = findCurrentUser(currentUserEmail);
-        AssistantLanguage language = detectLanguage(request.question());
-        String periodLabel = resolvePeriodLabel(request.periodLabel());
 
-        AssistantDraft draft = switch (currentUser.getRole()) {
-            case ENSEIGNANT -> buildTeacherAnswer(currentUser, request.question(), periodLabel, language);
-            case CHEF_DEPARTEMENT -> buildDepartmentHeadAnswer(currentUser, request.question(), periodLabel, language);
-            case ADMINISTRATION -> buildAdministrationAnswer(currentUser, request.question(), periodLabel, request.activityId(), language);
-            case SUPER_ADMIN -> buildSuperAdminAnswer(currentUser, request.question(), periodLabel, language);
-        };
 
-        List<String> recommendations = ensureNonEmpty(draft.recommendations(), language == AssistantLanguage.FR
-            ? "Maintenir le rythme actuel et suivre les indicateurs a chaque mise a jour du dashboard."
-            : "Maintain the current pace and monitor dashboard indicators at each refresh.");
+      @Transactional(readOnly = true)
+public AssistantChatResponse chat(String currentUserEmail, AssistantChatRequest request) {
+    User currentUser = findCurrentUser(currentUserEmail);
+    AssistantLanguage language = detectLanguage(request.question());
 
-        List<String> evidence = ensureNonEmpty(draft.evidence(), language == AssistantLanguage.FR
-            ? "Analyse produite a partir des donnees dashboard et activites de la periode."
-            : "Analysis produced from dashboard and activity data for the selected period.");
+    String question = request.question();
+    String currentRoute = request.currentRoute();
+    String userRole = currentUser.getRole().name();
 
-        String formattedAnswer = formatStructuredAnswer(
-            language,
-            draft.summary(),
-            draft.analysis(),
-            recommendations,
-            draft.risks()
-        );
+    if (isGreeting(question)) {
+        String answer = language == AssistantLanguage.FR
+            ? "Bonjour ! Je peux vous aider à trouver un module, expliquer une fonctionnalité de la plateforme, ou vous guider dans des actions comme déclarer un encadrement, une activité de recherche, un rapport ou une demande."
+            : "Hello! I can help you find a module, explain a platform feature, or guide you through actions such as declaring a supervision, research activity, report, or request.";
 
-        return new AssistantChatResponse(
-            currentUser.getRole().name(),
-            language.code(),
-            periodLabel,
-            draft.summary(),
-            draft.analysis(),
-            recommendations,
-            draft.risks(),
-            evidence,
-            draft.suggestedActions(),
-            formattedAnswer
-        );
+        return new AssistantChatResponse(answer, List.of());
     }
+
+    List<WebsiteKnowledgeEntry> knowledgeEntries = websiteKnowledgeService.getAll();
+
+    List<Map.Entry<WebsiteKnowledgeEntry, Integer>> rankedEntries = knowledgeEntries.stream()
+        .map(entry -> Map.entry(entry, computeRelevanceScore(entry, question, currentRoute, userRole)))
+        .filter(entry -> entry.getValue() > 0)
+        .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
+        .limit(3)
+        .toList();
+
+    if (rankedEntries.isEmpty() || rankedEntries.getFirst().getValue() < 3) {
+        String answer = language == AssistantLanguage.FR
+            ? "Je peux surtout répondre aux questions liées à la plateforme académique, comme les encadrements, l’enseignement, la recherche, les rapports, le workflow, le profil ou la sécurité. Votre question ne semble pas liée au site."
+            : "I mainly answer questions related to the academic platform, such as supervision, teaching, research, reports, workflow, profile, or security. Your question does not seem related to the website.";
+
+        return new AssistantChatResponse(answer, List.of());
+    }
+
+    WebsiteKnowledgeEntry bestEntry = rankedEntries.getFirst().getKey();
+
+    String answer;
+    if (language == AssistantLanguage.FR) {
+        answer = "Le module le plus pertinent pour votre question est **"
+            + bestEntry.title() + "** (" + bestEntry.route() + "). "
+            + bestEntry.description();
+
+        if (bestEntry.mainActions() != null && !bestEntry.mainActions().isEmpty()) {
+            answer += " Actions possibles : " + String.join(", ", bestEntry.mainActions()) + ".";
+        }
+
+        if (bestEntry.notes() != null && !bestEntry.notes().isBlank()) {
+            answer += " Note : " + bestEntry.notes();
+        }
+    } else {
+        answer = "The most relevant module for your question is **"
+            + bestEntry.title() + "** (" + bestEntry.route() + "). "
+            + bestEntry.description();
+
+        if (bestEntry.mainActions() != null && !bestEntry.mainActions().isEmpty()) {
+            answer += " Available actions: " + String.join(", ", bestEntry.mainActions()) + ".";
+        }
+
+        if (bestEntry.notes() != null && !bestEntry.notes().isBlank()) {
+            answer += " Note: " + bestEntry.notes();
+        }
+    }
+
+    return new AssistantChatResponse(answer, List.of());
+}
+
+
+
+
+private boolean matchesQuestion(
+    WebsiteKnowledgeEntry entry,
+    String question,
+    String currentRoute,
+    String userRole
+) {
+    String normalizedQuestion = normalizeText(question);
+    String normalizedRoute = normalizeText(currentRoute);
+
+    boolean roleMatches = entry.allowedRoles() == null
+        || entry.allowedRoles().isEmpty()
+        || entry.allowedRoles().contains(userRole);
+
+    if (!roleMatches) {
+        return false;
+    }
+
+    if (containsText(entry.title(), normalizedQuestion)) return true;
+    if (containsText(entry.description(), normalizedQuestion)) return true;
+    if (containsAny(entry.keywords(), normalizedQuestion)) return true;
+    if (containsAny(entry.faqHints(), normalizedQuestion)) return true;
+    if (containsAny(entry.mainActions(), normalizedQuestion)) return true;
+
+    if (currentRoute != null && !currentRoute.isBlank()) {
+        if (containsText(entry.route(), normalizedRoute)) return true;
+        if (containsAny(entry.aliases(), normalizedRoute)) return true;
+    }
+
+    return false;
+}
+
+private boolean containsText(String source, String query) {
+    if (source == null || query == null || query.isBlank()) {
+        return false;
+    }
+
+    String normalizedSource = normalizeText(source);
+
+    for (String token : query.split("\\s+")) {
+        if (!token.isBlank() && normalizedSource.contains(token)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+private boolean containsAny(List<String> values, String query) {
+    if (values == null || values.isEmpty() || query == null || query.isBlank()) {
+        return false;
+    }
+
+    for (String value : values) {
+        if (containsText(value, query)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+private String normalizeLooseText(String value) {
+    String normalized = normalizeText(value).trim();
+    return normalized.replaceAll("(.)\\1{2,}", "$1$1");
+}
+
+private boolean isGreeting(String question) {
+    String normalized = normalizeLooseText(question);
+
+    return normalized.startsWith("salu")
+        || normalized.startsWith("bonjou")
+        || normalized.startsWith("bonso")
+        || normalized.startsWith("helo")
+        || normalized.startsWith("hell")
+        || normalized.startsWith("hi")
+        || normalized.startsWith("hey")
+        || normalized.startsWith("cc")
+        || normalized.startsWith("coucou");
+}
+
+private int computeRelevanceScore(
+    WebsiteKnowledgeEntry entry,
+    String question,
+    String currentRoute,
+    String userRole
+) {
+    String normalizedQuestion = normalizeText(question);
+    String normalizedRoute = normalizeText(currentRoute);
+
+    boolean roleMatches = entry.allowedRoles() == null
+        || entry.allowedRoles().isEmpty()
+        || entry.allowedRoles().contains(userRole);
+
+    if (!roleMatches) {
+        return 0;
+    }
+
+    int score = 0;
+
+    score += matchStrength(entry.title(), normalizedQuestion) * 5;
+    score += matchStrength(entry.description(), normalizedQuestion) * 3;
+    score += matchStrength(entry.notes(), normalizedQuestion) * 1;
+    score += matchStrength(entry.route(), normalizedQuestion) * 3;
+    score += matchStrengthList(entry.aliases(), normalizedQuestion) * 3;
+    score += matchStrengthList(entry.keywords(), normalizedQuestion) * 4;
+    score += matchStrengthList(entry.faqHints(), normalizedQuestion) * 4;
+    score += matchStrengthList(entry.mainActions(), normalizedQuestion) * 2;
+
+    if (question != null && question.trim().length() > 5 && currentRoute != null && !currentRoute.isBlank()) {
+        score += matchStrength(entry.route(), normalizedRoute);
+        score += matchStrengthList(entry.aliases(), normalizedRoute);
+    }
+
+    return score;
+}
+
+
+private int matchStrength(String source, String query) {
+    if (source == null || query == null || query.isBlank()) {
+        return 0;
+    }
+
+    String normalizedSource = normalizeText(source);
+    int matches = 0;
+
+    for (String token : query.split("\\s+")) {
+        if (!token.isBlank() && token.length() > 2 && normalizedSource.contains(token)) {
+            matches++;
+        }
+    }
+
+    return matches;
+}
+
+private int matchStrengthList(List<String> values, String query) {
+    if (values == null || values.isEmpty() || query == null || query.isBlank()) {
+        return 0;
+    }
+
+    int total = 0;
+    for (String value : values) {
+        total += matchStrength(value, query);
+    }
+
+    return total;
+}
+
 
     private AssistantDraft buildTeacherAnswer(
         User currentUser,
@@ -1039,24 +1217,24 @@ public class AcademicAssistantService {
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Utilisateur non authentifie"));
     }
 
-    private AssistantLanguage detectLanguage(String question) {
-        String normalized = normalizeText(question);
-        int frenchScore = 0;
-        int englishScore = 0;
+private AssistantLanguage detectLanguage(String question) {
+    String normalized = normalizeLooseText(question);
+    int frenchScore = 0;
+    int englishScore = 0;
 
-        frenchScore += containsAny(normalized, "bonjour", "pourquoi", "comment", "moyenne", "encadrement", "recherche", "faculte") ? 2 : 0;
-        englishScore += containsAny(normalized, "hello", "why", "how", "average", "research", "compare", "score") ? 2 : 0;
+    frenchScore += containsAny(normalized, "bonjour", "bonjou", "salut", "salu", "bonsoir", "comment", "moyenne", "encadrement", "recherche", "faculte") ? 2 : 0;
+    englishScore += containsAny(normalized, "hello", "helo", "hell", "hi", "hey", "how", "average", "research", "compare", "score") ? 2 : 0;
 
-        if (normalized.contains("the ") || normalized.contains(" and ") || normalized.contains("please")) {
-            englishScore++;
-        }
-
-        if (normalized.contains(" le ") || normalized.contains(" la ") || normalized.contains(" les ")) {
-            frenchScore++;
-        }
-
-        return englishScore > frenchScore ? AssistantLanguage.EN : AssistantLanguage.FR;
+    if (normalized.contains("the ") || normalized.contains(" and ") || normalized.contains("please")) {
+        englishScore++;
     }
+
+    if (normalized.contains(" le ") || normalized.contains(" la ") || normalized.contains(" les ")) {
+        frenchScore++;
+    }
+
+    return englishScore > frenchScore ? AssistantLanguage.EN : AssistantLanguage.FR;
+}
 
     private double computeCompositeScore(double teachingPoints, double researchCount, double supervisionCount) {
         double teachingIndex = normalizeComponent(teachingPoints, assistantProperties.getTargets().getTeachingPoints());

@@ -5,8 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 public record AssistantChatRequest(
     @NotBlank(message = "La question est obligatoire")
     String question,
-    String periodLabel,
-    Long activityId
+    String currentRoute,
+    String userRole
 ) {
 }
-
