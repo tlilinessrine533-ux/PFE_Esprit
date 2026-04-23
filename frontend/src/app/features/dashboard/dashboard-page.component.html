@@ -1,0 +1,190 @@
+﻿<div class="page-shell dashboard-shell">
+  @if (errorMessage()) {
+    <div class="error-banner">{{ errorMessage() }}</div>
+  }
+
+  <section class="panel dashboard-topbar">
+    <div class="topbar-copy">
+      <p class="eyebrow">Pilotage academique</p>
+      <div class="topbar-title-row">
+        <h1 class="section-title">Tableau de bord</h1>
+        <span class="topbar-chip topbar-chip--strong">{{ roleTitle() }}</span>
+      </div>
+      <div class="topbar-meta">
+        @if (user()?.departmentName) {
+          <span class="topbar-chip">{{ user()?.departmentName }}</span>
+        }
+        <span class="topbar-chip">Annee {{ periodLabel() }}</span>
+        @if (lastUpdatedLabel()) {
+          <span class="topbar-chip">Mis a jour {{ lastUpdatedLabel() }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="field compact-field">
+        <span>Annee universitaire</span>
+        <input [value]="periodLabel()" (input)="periodLabel.set($any($event.target).value)" />
+      </label>
+      <button class="primary-button topbar-button" type="button" (click)="loadDashboard()" [disabled]="loading()">
+        {{ loading() ? 'Chargement...' : 'Actualiser' }}
+      </button>
+    </div>
+  </section>
+
+  @if (showBenchmarkChart()) {
+    <section class="benchmark-radar-strip">
+      <app-chart-panel
+        class="benchmark-radar-panel"
+        title="Comparatif faculte"
+        [subtitle]="benchmarkRadarSubtitle()"
+        type="radar"
+        [data]="benchmarkChartData()"
+        [height]="310"
+        [legend]="false"
+      ></app-chart-panel>
+    </section>
+  }
+
+  <section class="charts-grid">
+    <app-chart-panel
+      [title]="workflowChartTitle()"
+      type="doughnut"
+      [data]="workflowChartData()"
+      [height]="280"
+    ></app-chart-panel>
+
+    <app-chart-panel
+      [title]="productionChartTitle()"
+      type="bar"
+      [data]="productionChartData()"
+      [height]="280"
+      [legend]="false"
+    ></app-chart-panel>
+
+    <app-chart-panel
+      title="Indice de performance"
+      type="line"
+      [data]="performanceChartData()"
+      [height]="280"
+      [legend]="false"
+    ></app-chart-panel>
+
+  </section>
+
+  <section class="dashboard-grid">
+    <div class="dashboard-main-column">
+      <article class="panel overview-panel">
+        <div class="panel-header">
+          <div>
+            <h2>{{ overviewTitle() }}</h2>
+          </div>
+          <div class="panel-actions">
+            @if (hasCollapsedOverviewSections()) {
+              <button class="link-button" type="button" (click)="toggleOverviewSections()">
+                {{ overviewToggleLabel() }}
+              </button>
+            }
+            <a class="link-button" [routerLink]="overviewAction().path">{{ overviewAction().label }}</a>
+          </div>
+        </div>
+
+        <div class="overview-section-grid">
+          @for (section of visibleOverviewSections(); track section.title) {
+            <section class="overview-section">
+              <div class="overview-section-copy">
+                <h3>{{ section.title }}</h3>
+                <p>{{ section.description }}</p>
+              </div>
+
+              <div class="scope-rows compact-rows">
+                @for (row of section.rows; track row.label) {
+                  <div class="scope-row">
+                    <span>{{ row.label }}</span>
+                    <strong>{{ row.value }}</strong>
+                  </div>
+                }
+              </div>
+            </section>
+          }
+        </div>
+      </article>
+
+      @if (showRecentActivities()) {
+        <article class="panel recent-panel">
+          <div class="panel-header recent-header">
+            <div class="recent-header-copy">
+              <p class="eyebrow">Flux recent</p>
+              <h2>Dernieres activites</h2>
+            </div>
+            @if (hasCollapsedRecentActivities()) {
+              <button
+                class="ghost-button icon-only-button recent-toggle-button"
+                type="button"
+                (click)="toggleRecentActivities()"
+                [class.is-expanded]="showAllRecentActivities()"
+                [title]="recentActivitiesToggleLabel()"
+                [attr.aria-label]="recentActivitiesToggleLabel()"
+              >
+              </button>
+            }
+          </div>
+
+          @if (loading() && recentActivities().length === 0) {
+            <p class="empty-state">Chargement des activites recentes...</p>
+          } @else if (recentActivities().length === 0) {
+            <p class="empty-state">Aucune activite recente n'est disponible pour l'annee universitaire choisie.</p>
+          } @else {
+            <div class="recent-list">
+              @for (activity of visibleRecentActivities(); track activity.id) {
+                <a class="recent-item" [routerLink]="activity.path">
+                  <span class="recent-badge recent-{{ activity.tone }}">{{ activity.shortCode }}</span>
+                  <div class="recent-copy">
+                    <div class="recent-topline">
+                      <span class="recent-type">{{ activity.typeLabel }}</span>
+                    </div>
+                    <h3>{{ activity.title }}</h3>
+                    <p>{{ activity.description }}</p>
+                    <div class="recent-footer">
+                      <span>{{ activity.metric }}</span>
+                    </div>
+                  </div>
+                  <div class="recent-meta-column">
+                    <small class="recent-date">{{ activity.dateLabel }}</small>
+                    <span class="recent-status">{{ activity.statusLabel }}</span>
+                  </div>
+                </a>
+              }
+            </div>
+
+          }
+        </article>
+      }
+    </div>
+
+    <aside class="dashboard-side-column">
+      <article class="panel scope-panel">
+        <p class="eyebrow">Instantane</p>
+        <h2>Repere rapide</h2>
+
+        <div class="scope-live-card">
+          <span class="scope-live-dot"></span>
+          <div class="scope-live-copy">
+            <strong>Vue active</strong>
+            <small>{{ liveInsight() }}</small>
+          </div>
+        </div>
+
+        <div class="scope-rows">
+          @for (row of scopeRows(); track row.label) {
+            <div class="scope-row">
+              <span>{{ row.label }}</span>
+              <strong>{{ row.value }}</strong>
+            </div>
+          }
+        </div>
+      </article>
+    </aside>
+  </section>
+</div>
+

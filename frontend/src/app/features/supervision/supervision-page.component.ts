@@ -1,0 +1,808 @@
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import {
+  CreateSupervisionActivityPayload,
+  JuryRole,
+  SupervisionActivityResponse,
+  SupervisionStatus,
+  SupervisionSummaryResponse,
+  SupervisionType
+} from '../../core/models/supervision.models';
+import { ActivityStatus } from '../../core/models/shared.models';
+import { AuthService } from '../../core/services/auth.service';
+import { SupervisionService } from '../../core/services/supervision.service';
+import { UiToastService } from '../../core/services/ui-toast.service';
+import { WorkflowService } from '../../core/services/workflow.service';
+import { extractErrorMessage } from '../../core/utils/http-error.util';
+import { scrollElementIntoViewOnNextFrame } from '../../core/utils/scroll.util';
+
+@Component({
+  selector: 'app-supervision-page',
+  imports: [ReactiveFormsModule, DecimalPipe],
+  templateUrl: './supervision-page.component.html',
+  styleUrl: './supervision-page.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class SupervisionPageComponent {
+  private readonly pfeTypeVariants = [
+    'PFE',
+    'PFE_ENCADREMENT_ACADEMIQUE',
+    'PFE_RAPPORTEUR',
+    'PFE_PRESIDENT_JURY',
+    'THESE'
+  ] as const;
+  private readonly listTypeOptions = ['PFE', 'SEMINAIRE', 'PI', 'APP0', 'COURS_SOUTIEN'] as const;
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly supervisionService = inject(SupervisionService);
+  private readonly authService = inject(AuthService);
+  private readonly toastService = inject(UiToastService);
+  private readonly workflowService = inject(WorkflowService);
+
+  readonly activities = signal<SupervisionActivityResponse[]>([]);
+  readonly summary = signal<SupervisionSummaryResponse | null>(null);
+  readonly loading = signal(false);
+  readonly saving = signal(false);
+  readonly errorMessage = signal('');
+  readonly successMessage = signal('');
+  readonly supervisionTypes: SupervisionType[] = [...this.listTypeOptions];
+  readonly pfeRoles: JuryRole[] = ['ENCADRANT', 'RAPPORTEUR', 'PRESIDENT_JURY'];
+  readonly supervisionStatuses: SupervisionStatus[] = ['EN_COURS', 'SOUTENU'];
+  readonly supervisionTypeFilters = ['ALL', ...this.listTypeOptions] as const;
+  readonly supervisionStatusFilters = ['ALL', 'EN_COURS', 'SOUTENU'] as const;
+  readonly levelOptions = ['APP0', 'L1', 'L2', 'L3', 'M1', 'M2'];
+  readonly currentUserId = computed(() => this.authService.user()?.id ?? null);
+  readonly currentRole = this.authService.role;
+  readonly isCreatePage = this.route.snapshot.data['mode'] === 'create';
+  readonly canCreate = computed(() => this.authService.hasAnyRole('ENSEIGNANT', 'SUPER_ADMIN'));
+  readonly searchTerm = signal('');
+  readonly typeFilter = signal<(typeof this.supervisionTypeFilters)[number]>('ALL');
+  readonly supervisionStatusFilter = signal<(typeof this.supervisionStatusFilters)[number]>('ALL');
+  readonly collapsedHistorySize = 2;
+  readonly showFullHistory = signal(false);
+  readonly selectedActivity = signal<SupervisionActivityResponse | null>(null);
+  readonly editingActivityId = signal<number | null>(null);
+  readonly detailSection = viewChild<ElementRef<HTMLElement>>('detailSection');
+  readonly filteredActivities = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    const type = this.typeFilter();
+    const status = this.supervisionStatusFilter();
+
+    return this.activities()
+      .filter((activity) => {
+        const normalizedType = this.normalizeType(activity.supervisionType);
+        const matchesType = type === 'ALL' || this.filterType(activity.supervisionType) === type;
+        const matchesStatus = status === 'ALL' || activity.supervisionStatus === status;
+        const matchesTerm =
+          term.length === 0 ||
+          activity.studentName.toLowerCase().includes(term) ||
+          activity.studentProgram.toLowerCase().includes(term) ||
+          activity.subjectTitle.toLowerCase().includes(term) ||
+          activity.teacherName.toLowerCase().includes(term) ||
+          this.supervisionTypeLabel(normalizedType).toLowerCase().includes(term);
+
+        return matchesType && matchesStatus && matchesTerm;
+      })
+      .sort((first, second) => this.compareActivitiesByRecency(first, second));
+  });
+  readonly displayedActivities = computed(() => {
+    const filtered = this.filteredActivities();
+    if (this.showFullHistory() || filtered.length <= this.collapsedHistorySize) {
+      return filtered;
+    }
+
+    return filtered.slice(0, this.collapsedHistorySize);
+  });
+  readonly hasHistoryToggle = computed(() => this.filteredActivities().length > this.collapsedHistorySize);
+  readonly historyToggleLabel = computed(() =>
+    this.showFullHistory() ? "Masquer l'historique" : "Afficher tout l'historique"
+  );
+  readonly visiblePfeCount = computed(
+    () => this.displayedActivities().filter((activity) => this.isPfeType(activity.supervisionType)).length
+  );
+  readonly visiblePoints = computed(() =>
+    this.displayedActivities().reduce((total, activity) => total + this.pointsForActivity(activity), 0)
+  );
+
+  readonly createForm = this.formBuilder.nonNullable.group({
+    supervisionType: ['PFE' as SupervisionType, [Validators.required]],
+    pfeRole: ['ENCADRANT' as JuryRole],
+    studentName: ['', [Validators.required]],
+    studentProgram: ['L3', [Validators.required]],
+    subjectTitle: ['', [Validators.required]],
+    supervisionStatus: ['EN_COURS' as SupervisionStatus, [Validators.required]],
+    quantityValue: [1],
+    academicYear: ['2025-2026', [Validators.required]]
+  });
+  readonly editForm = this.formBuilder.nonNullable.group({
+    supervisionType: ['PFE' as SupervisionType, [Validators.required]],
+    pfeRole: ['ENCADRANT' as JuryRole],
+    studentName: ['', [Validators.required]],
+    studentProgram: ['L3', [Validators.required]],
+    subjectTitle: ['', [Validators.required]],
+    supervisionStatus: ['EN_COURS' as SupervisionStatus, [Validators.required]],
+    quantityValue: [1],
+    academicYear: ['', [Validators.required]]
+  });
+
+  constructor() {
+    this.configureDynamicValidators(this.createForm);
+    this.configureDynamicValidators(this.editForm);
+
+    if (!this.isCreatePage) {
+      this.loadData();
+    }
+  }
+
+  loadData() {
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    forkJoin({
+      activities: this.supervisionService.getSupervisionActivities(),
+      summary: this.supervisionService.getSummary()
+    })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: ({ activities, summary }) => {
+          this.activities.set(activities);
+          this.summary.set(summary);
+          const currentSelectedId = this.selectedActivity()?.id;
+          const nextSelected = activities.find((activity) => activity.id === currentSelectedId) ?? null;
+          this.selectedActivity.set(nextSelected);
+
+          if (nextSelected && this.editingActivityId() === nextSelected.id) {
+            this.patchEditForm(nextSelected);
+          }
+
+          if (!nextSelected) {
+            this.editingActivityId.set(null);
+          }
+
+          this.loading.set(false);
+        },
+        error: (error) => {
+          this.loading.set(false);
+          this.errorMessage.set(extractErrorMessage(error, 'Impossible de charger les encadrements.'));
+        }
+      });
+  }
+
+  createSupervision() {
+    if (!this.canCreate()) {
+      this.errorMessage.set('Vous ne pouvez pas ajouter un encadrement depuis ce compte.');
+      return;
+    }
+
+    if (this.saving()) {
+      this.errorMessage.set('Un enregistrement est deja en cours.');
+      return;
+    }
+
+    if (this.createForm.invalid) {
+      this.createForm.markAllAsTouched();
+      this.errorMessage.set(this.invalidFormMessage(this.createForm));
+      this.toastService.error('Formulaire incomplet', this.invalidFormMessage(this.createForm));
+      return;
+    }
+
+    const typeMessage = this.validateTypeQuantity(this.createForm.getRawValue());
+    if (typeMessage) {
+      this.errorMessage.set(typeMessage);
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+
+    const payload = this.buildPayloadFromForm(this.createForm.getRawValue());
+
+    this.supervisionService
+      .createSupervisionActivity(payload)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.saving.set(false);
+          this.toastService.success('Encadrement ajoute', "L'encadrement a ete cree avec succes.");
+          this.router.navigateByUrl('/supervision');
+        },
+        error: (error) => {
+          this.saving.set(false);
+          this.errorMessage.set(extractErrorMessage(error, "Creation de l'encadrement impossible."));
+        }
+      });
+  }
+
+  deleteSupervision(activity: SupervisionActivityResponse) {
+    if (!this.canManage(activity)) {
+      this.errorMessage.set('Vous ne pouvez pas supprimer cet encadrement.');
+      return;
+    }
+
+    if (!confirm(`Supprimer l'encadrement de ${activity.studentName} ?`)) {
+      return;
+    }
+
+    this.supervisionService
+      .deleteSupervisionActivity(activity.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.successMessage.set('Encadrement supprime avec succes.');
+          this.loadData();
+        },
+        error: (error) => {
+          this.errorMessage.set(extractErrorMessage(error, "Suppression de l'encadrement impossible."));
+        }
+      });
+  }
+
+  submitActivity(activity: SupervisionActivityResponse) {
+    if (!this.canSubmit(activity)) {
+      this.errorMessage.set('Vous ne pouvez pas soumettre cet encadrement.');
+      return;
+    }
+
+    this.workflowService
+      .submitActivity(activity.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.successMessage.set(`L'activite ${activity.studentName} a ete soumise.`);
+          this.loadData();
+        },
+        error: (error) => {
+          this.errorMessage.set(extractErrorMessage(error, "Soumission de l'encadrement impossible."));
+        }
+      });
+  }
+
+  canManage(activity: SupervisionActivityResponse) {
+    const currentRole = this.currentRole();
+    if (currentRole === 'ADMINISTRATION' || currentRole === 'SUPER_ADMIN') {
+      return true;
+    }
+
+    const currentUserId = this.currentUserId();
+    return (
+      currentUserId === activity.userId &&
+      (activity.status === 'BROUILLON' || activity.status === 'A_CORRIGER')
+    );
+  }
+
+  canSubmit(activity: SupervisionActivityResponse) {
+    const currentUserId = this.currentUserId();
+    return (
+      this.authService.hasAnyRole('ENSEIGNANT') &&
+      currentUserId === activity.userId &&
+      (activity.status === 'BROUILLON' || activity.status === 'A_CORRIGER')
+    );
+  }
+
+  selectActivity(activity: SupervisionActivityResponse) {
+    const current = this.selectedActivity();
+    if (current?.id === activity.id) {
+      this.selectedActivity.set(null);
+      this.editingActivityId.set(null);
+      return;
+    }
+
+    this.selectedActivity.set(activity);
+    this.editingActivityId.set(null);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+    this.scrollToDetailSection();
+  }
+
+  startEditing(activity: SupervisionActivityResponse) {
+    if (!this.canManage(activity)) {
+      this.errorMessage.set('Vous ne pouvez pas modifier cet encadrement.');
+      return;
+    }
+
+    this.selectedActivity.set(activity);
+    this.editingActivityId.set(activity.id);
+    this.patchEditForm(activity);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+    this.scrollToDetailSection();
+  }
+
+  cancelEditing() {
+    this.editingActivityId.set(null);
+  }
+
+  goToCreatePage() {
+    this.router.navigateByUrl('/supervision/new');
+  }
+
+  goToListPage() {
+    this.router.navigateByUrl('/supervision');
+  }
+
+  saveEdit() {
+    const editingId = this.editingActivityId();
+    if (!editingId) {
+      this.errorMessage.set('Aucun encadrement selectionne pour la modification.');
+      return;
+    }
+
+    if (this.saving()) {
+      this.errorMessage.set('Un enregistrement est deja en cours.');
+      return;
+    }
+
+    if (this.editForm.invalid) {
+      this.editForm.markAllAsTouched();
+      this.errorMessage.set(this.invalidFormMessage(this.editForm));
+      this.toastService.error('Formulaire incomplet', this.invalidFormMessage(this.editForm));
+      return;
+    }
+
+    const typeMessage = this.validateTypeQuantity(this.editForm.getRawValue());
+    if (typeMessage) {
+      this.errorMessage.set(typeMessage);
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+
+    const payload = this.buildPayloadFromForm(this.editForm.getRawValue());
+
+    this.supervisionService
+      .updateSupervisionActivity(editingId, payload)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.saving.set(false);
+          this.editingActivityId.set(null);
+          this.successMessage.set('Encadrement modifie avec succes.');
+          this.loadData();
+        },
+        error: (error) => {
+          this.saving.set(false);
+          this.errorMessage.set(extractErrorMessage(error, "Modification de l'encadrement impossible."));
+        }
+      });
+  }
+
+  updateSearchTerm(value: string) {
+    this.searchTerm.set(value);
+  }
+
+  updateTypeFilter(value: string) {
+    if (this.supervisionTypeFilters.includes(value as (typeof this.supervisionTypeFilters)[number])) {
+      this.typeFilter.set(value as (typeof this.supervisionTypeFilters)[number]);
+    }
+  }
+
+  updateStatusFilter(value: string) {
+    if (this.supervisionStatusFilters.includes(value as (typeof this.supervisionStatusFilters)[number])) {
+      this.supervisionStatusFilter.set(value as (typeof this.supervisionStatusFilters)[number]);
+    }
+  }
+
+  toggleHistoryVisibility() {
+    if (!this.hasHistoryToggle()) {
+      return;
+    }
+
+    this.showFullHistory.update((value) => !value);
+  }
+
+  supervisionTypeLabel(type: SupervisionType | 'ALL') {
+    const normalizedType = type === 'ALL' ? 'ALL' : this.normalizeType(type);
+    switch (normalizedType) {
+      case 'ALL':
+        return 'Tous';
+      case 'PFE':
+      case 'PFE_ENCADREMENT_ACADEMIQUE':
+        return 'PFE';
+      case 'PFE_RAPPORTEUR':
+        return 'PFE';
+      case 'PFE_PRESIDENT_JURY':
+        return 'PFE';
+      case 'SEMINAIRE':
+        return 'Seminaire';
+      case 'PI':
+        return 'PI';
+      case 'APP0':
+        return 'APP0';
+      case 'COURS_SOUTIEN':
+        return 'Cours de soutien';
+      default:
+        return normalizedType;
+    }
+  }
+
+  supervisionStatusLabel(status: SupervisionStatus | 'ALL') {
+    switch (status) {
+      case 'ALL':
+        return 'Tous';
+      case 'SOUTENU':
+        return 'Soutenu';
+      default:
+        return 'En cours';
+    }
+  }
+
+  workflowStatusLabel(status: ActivityStatus) {
+    switch (status) {
+      case 'BROUILLON':
+        return 'Brouillon';
+      case 'SOUMISE':
+        return 'Soumise';
+      case 'VALIDEE_DEPARTEMENT':
+        return 'Validee departement';
+      case 'VALIDEE_FINALE':
+        return 'Validee finale';
+      case 'REJETEE':
+        return 'Rejetee';
+      case 'A_CORRIGER':
+        return 'A corriger';
+      default:
+        return status;
+    }
+  }
+
+  workflowStatusTone(status: ActivityStatus) {
+    switch (status) {
+      case 'VALIDEE_DEPARTEMENT':
+      case 'VALIDEE_FINALE':
+        return 'approved';
+      case 'SOUMISE':
+        return 'pending';
+      case 'A_CORRIGER':
+        return 'warning';
+      case 'REJETEE':
+        return 'rejected';
+      default:
+        return 'draft';
+    }
+  }
+
+  requiresQuantityInput(type: SupervisionType | null | undefined) {
+    const normalizedType = this.normalizeType(type);
+    return normalizedType === 'SEMINAIRE' || normalizedType === 'PI' || normalizedType === 'COURS_SOUTIEN';
+  }
+
+  isSeminarOrPiType(type: SupervisionType | null | undefined) {
+    const normalizedType = this.normalizeType(type);
+    return normalizedType === 'SEMINAIRE' || normalizedType === 'PI';
+  }
+
+  isSupportType(type: SupervisionType | null | undefined) {
+    return this.normalizeType(type) === 'COURS_SOUTIEN';
+  }
+
+  isPfeType(type: SupervisionType | null | undefined) {
+    const normalizedType = this.normalizeType(type);
+    return (
+      normalizedType === 'PFE_ENCADREMENT_ACADEMIQUE' ||
+      normalizedType === 'PFE_RAPPORTEUR' ||
+      normalizedType === 'PFE_PRESIDENT_JURY'
+    );
+  }
+
+  isPfeListType(type: SupervisionType | null | undefined) {
+    return this.filterType(type) === 'PFE';
+  }
+
+  pfeRoleLabel(role: JuryRole | null | undefined) {
+    switch (role) {
+      case 'RAPPORTEUR':
+        return 'Rapporteur';
+      case 'PRESIDENT_JURY':
+        return 'President de jury';
+      default:
+        return 'Encadrement academique';
+    }
+  }
+
+  pfeRoleForActivity(activity: SupervisionActivityResponse) {
+    const normalizedType = this.normalizeType(activity.supervisionType);
+    if (normalizedType === 'PFE_RAPPORTEUR') {
+      return 'RAPPORTEUR' as JuryRole;
+    }
+    if (normalizedType === 'PFE_PRESIDENT_JURY') {
+      return 'PRESIDENT_JURY' as JuryRole;
+    }
+    if (this.isPfeType(normalizedType)) {
+      return 'ENCADRANT' as JuryRole;
+    }
+    return activity.roleInJury;
+  }
+
+  pointsPreview(
+    type: SupervisionType | null | undefined,
+    pfeRole: JuryRole | null | undefined,
+    quantityValue: number | null | undefined
+  ) {
+    const resolvedType = this.resolvePayloadType(type, pfeRole);
+    return this.computePoints(resolvedType, Number(quantityValue ?? 1));
+  }
+
+  pointsForActivity(activity: SupervisionActivityResponse) {
+    if (activity.activityPoints != null) {
+      return Number(activity.activityPoints);
+    }
+    return this.computePoints(this.normalizeType(activity.supervisionType), Number(activity.quantityValue ?? 1));
+  }
+
+  quantityLabel(type: SupervisionType | null | undefined) {
+    const normalizedType = this.normalizeType(type);
+    if (normalizedType === 'COURS_SOUTIEN') {
+      return "Nombre d'heures";
+    }
+    return 'Nombre de groupes';
+  }
+
+  quantityHint(type: SupervisionType | null | undefined) {
+    const normalizedType = this.normalizeType(type);
+    if (normalizedType === 'COURS_SOUTIEN') {
+      return '1h = 0.5 pt';
+    }
+    return 'Minimum 4/an';
+  }
+
+  quantityLine(activity: SupervisionActivityResponse) {
+    const normalizedType = this.normalizeType(activity.supervisionType);
+    const quantity = Number(activity.quantityValue ?? 1);
+    if (normalizedType === 'COURS_SOUTIEN') {
+      return `${quantity} h`;
+    }
+    if (normalizedType === 'SEMINAIRE' || normalizedType === 'PI') {
+      return `${quantity} groupe(s)`;
+    }
+    return 'Forfait';
+  }
+
+  private buildPayloadFromForm(rawValue: ReturnType<typeof this.createForm.getRawValue>): CreateSupervisionActivityPayload {
+    const normalizedType = this.resolvePayloadType(rawValue.supervisionType, rawValue.pfeRole);
+    const quantity = this.normalizeQuantityForPayload(normalizedType, Number(rawValue.quantityValue ?? 1));
+    const roleInJury = this.resolvePayloadRole(rawValue.supervisionType, rawValue.pfeRole);
+
+    return {
+      supervisionType: normalizedType,
+      studentName: rawValue.studentName.trim(),
+      studentProgram: rawValue.studentProgram.trim(),
+      subjectTitle: rawValue.subjectTitle.trim(),
+      supervisionStatus: rawValue.supervisionStatus,
+      roleInJury,
+      quantityValue: quantity,
+      academicYear: rawValue.academicYear.trim()
+    };
+  }
+
+  private validateTypeQuantity(rawValue: ReturnType<typeof this.createForm.getRawValue>) {
+    const normalizedType = this.normalizeType(rawValue.supervisionType);
+    const quantity = Number(rawValue.quantityValue ?? 1);
+
+    if (this.isSeminarOrPiType(normalizedType) && quantity < 4) {
+      return 'Pour Seminaire et PI, la quantite doit etre superieure ou egale a 4.';
+    }
+
+    if (this.isSupportType(normalizedType) && quantity <= 0) {
+      return "Le nombre d'heures doit etre strictement positif.";
+    }
+
+    return null;
+  }
+
+  private normalizeType(type: SupervisionType | null | undefined): SupervisionType {
+    if (!type) {
+      return 'PFE_ENCADREMENT_ACADEMIQUE';
+    }
+
+    const rawType = String(type).trim().toUpperCase();
+    const normalizedRawType = rawType.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    if (normalizedRawType.includes('RAPPORTEUR')) {
+      return 'PFE_RAPPORTEUR';
+    }
+
+    if (normalizedRawType.includes('PRESIDENT') || normalizedRawType.includes('JURY')) {
+      return 'PFE_PRESIDENT_JURY';
+    }
+
+    if (normalizedRawType.includes('PFE') || normalizedRawType === 'THESE') {
+      return 'PFE_ENCADREMENT_ACADEMIQUE';
+    }
+
+    if (normalizedRawType === 'MEMOIRE' || normalizedRawType === 'STAGE' || normalizedRawType === 'PI') {
+      return 'PI';
+    }
+
+    if (normalizedRawType.includes('SEMINAIRE')) {
+      return 'SEMINAIRE';
+    }
+
+    if (normalizedRawType === 'APP0') {
+      return 'APP0';
+    }
+
+    if (normalizedRawType.includes('SOUTIEN')) {
+      return 'COURS_SOUTIEN';
+    }
+
+    switch (type) {
+      case 'PFE':
+      case 'THESE':
+        return 'PFE_ENCADREMENT_ACADEMIQUE';
+      case 'MEMOIRE':
+      case 'STAGE':
+        return 'PI';
+      default:
+        return type;
+    }
+  }
+
+  private filterType(type: SupervisionType | null | undefined): (typeof this.supervisionTypeFilters)[number] {
+    if (!type) {
+      return 'PFE';
+    }
+
+    if (this.pfeTypeVariants.includes(type as (typeof this.pfeTypeVariants)[number])) {
+      return 'PFE';
+    }
+
+    if (type === 'MEMOIRE' || type === 'STAGE') {
+      return 'PI';
+    }
+
+    if (type === 'SEMINAIRE' || type === 'PI' || type === 'APP0' || type === 'COURS_SOUTIEN') {
+      return type;
+    }
+
+    return 'PFE';
+  }
+
+  private resolvePayloadType(type: SupervisionType | null | undefined, pfeRole: JuryRole | null | undefined): SupervisionType {
+    if (this.filterType(type) === 'PFE') {
+      switch (pfeRole) {
+        case 'RAPPORTEUR':
+          return 'PFE_RAPPORTEUR';
+        case 'PRESIDENT_JURY':
+          return 'PFE_PRESIDENT_JURY';
+        default:
+          return 'PFE_ENCADREMENT_ACADEMIQUE';
+      }
+    }
+
+    return this.normalizeType(type);
+  }
+
+  private resolvePayloadRole(type: SupervisionType | null | undefined, pfeRole: JuryRole | null | undefined): JuryRole | null {
+    if (this.filterType(type) === 'PFE') {
+      return pfeRole ?? 'ENCADRANT';
+    }
+    return null;
+  }
+
+  private computePoints(type: SupervisionType, quantityValue: number) {
+    const quantity = Number.isFinite(quantityValue) && quantityValue > 0 ? quantityValue : 1;
+
+    switch (type) {
+      case 'PFE_ENCADREMENT_ACADEMIQUE':
+        return 25;
+      case 'PFE_RAPPORTEUR':
+        return 10;
+      case 'PFE_PRESIDENT_JURY':
+        return 5;
+      case 'SEMINAIRE':
+      case 'PI':
+        return 10 * quantity;
+      case 'APP0':
+        return 5;
+      case 'COURS_SOUTIEN':
+        return 0.5 * quantity;
+      default:
+        return 25;
+    }
+  }
+
+  private compareActivitiesByRecency(first: SupervisionActivityResponse, second: SupervisionActivityResponse) {
+    const createdAtDifference = this.parseDateValue(second.createdAt) - this.parseDateValue(first.createdAt);
+    if (createdAtDifference !== 0) {
+      return createdAtDifference;
+    }
+
+    const updatedAtDifference = this.parseDateValue(second.updatedAt) - this.parseDateValue(first.updatedAt);
+    if (updatedAtDifference !== 0) {
+      return updatedAtDifference;
+    }
+
+    return second.id - first.id;
+  }
+
+  private parseDateValue(value: string) {
+    const parsed = Date.parse(value);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
+  private normalizeQuantityForPayload(type: SupervisionType, quantityValue: number) {
+    if (type === 'SEMINAIRE' || type === 'PI' || type === 'COURS_SOUTIEN') {
+      const parsed = Number.isFinite(quantityValue) && quantityValue > 0 ? quantityValue : 1;
+      return parsed;
+    }
+    return null;
+  }
+
+  private configureDynamicValidators(form: typeof this.createForm) {
+    const applyValidators = () => {
+      const normalizedType = this.normalizeType(form.controls.supervisionType.value);
+
+      if (normalizedType === 'SEMINAIRE' || normalizedType === 'PI') {
+        form.controls.quantityValue.setValidators([Validators.required, Validators.min(4)]);
+      } else if (normalizedType === 'COURS_SOUTIEN') {
+        form.controls.quantityValue.setValidators([Validators.required, Validators.min(0.5)]);
+      } else {
+        form.controls.quantityValue.setValidators([]);
+      }
+
+      if (this.isPfeListType(form.controls.supervisionType.value)) {
+        form.controls.pfeRole.setValidators([Validators.required]);
+      } else {
+        form.controls.pfeRole.setValidators([]);
+      }
+
+      form.controls.quantityValue.updateValueAndValidity({ emitEvent: false });
+      form.controls.pfeRole.updateValueAndValidity({ emitEvent: false });
+    };
+
+    applyValidators();
+
+    form.controls.supervisionType.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => applyValidators());
+  }
+
+  private invalidFormMessage(form: typeof this.createForm) {
+    const labels: Record<keyof ReturnType<typeof form.getRawValue>, string> = {
+      supervisionType: "Type d'encadrement",
+      pfeRole: 'Role PFE',
+      studentName: 'Etudiant',
+      studentProgram: 'Niveau',
+      subjectTitle: 'Titre du sujet',
+      supervisionStatus: 'Statut',
+      quantityValue: 'Quantite',
+      academicYear: 'Annee universitaire'
+    };
+
+    const invalidEntry = Object.entries(form.controls).find(([, control]) => control.invalid);
+    if (!invalidEntry) {
+      return 'Veuillez verifier les informations saisies.';
+    }
+
+    const [fieldName] = invalidEntry as [keyof ReturnType<typeof form.getRawValue>, unknown];
+    return `Veuillez verifier le champ "${labels[fieldName] ?? String(fieldName)}".`;
+  }
+
+  private scrollToDetailSection() {
+    scrollElementIntoViewOnNextFrame(() => this.detailSection()?.nativeElement);
+  }
+
+  private patchEditForm(activity: SupervisionActivityResponse) {
+    const normalizedType = this.normalizeType(activity.supervisionType);
+    const formType = this.filterType(normalizedType);
+    this.editForm.patchValue({
+      supervisionType: formType === 'ALL' ? 'PFE' : formType,
+      pfeRole: this.pfeRoleForActivity(activity),
+      studentName: activity.studentName,
+      studentProgram: activity.studentProgram,
+      subjectTitle: activity.subjectTitle,
+      supervisionStatus: activity.supervisionStatus,
+      quantityValue: Number(activity.quantityValue ?? 1),
+      academicYear: activity.academicYear
+    });
+  }
+}
