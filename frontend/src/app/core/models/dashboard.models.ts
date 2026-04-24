@@ -1,3 +1,17 @@
+export interface AcademicYearPerformanceSnapshot {
+  periodLabel: string;
+  totalActivities: number;
+  totalTeachingActivities: number;
+  totalSupervisions: number;
+  totalResearchActivities: number;
+  totalEventActivities: number;
+  totalExamSurveillanceActivities: number;
+  totalResponsibilityActivities: number;
+  totalPartnershipActivities: number;
+  teachingPerformancePoints: number;
+  generalScore: number;
+}
+
 export interface PersonalDashboardResponse {
   periodLabel: string;
   userId: number;
@@ -22,6 +36,32 @@ export interface PersonalDashboardResponse {
   totalValidatedActivities: number;
   totalRejectedActivities: number;
   totalGeneratedReports: number;
+  totalEventActivities: number;
+  totalExamSurveillanceActivities: number;
+  totalResponsibilityActivities: number;
+  totalPartnershipActivities: number;
+  teachingActivitiesPermanentTeachers: number;
+  teachingActivitiesVacataireTeachers: number;
+  academicSupervisionsCount: number;
+  jurySupervisionsCount: number;
+  supervisionBalanceGap: number;
+  colleagueSupervisionsCount: number;
+  colleagueResearchActivitiesCount: number;
+  colleagueEventActivitiesCount: number;
+  colleagueExamSurveillanceActivitiesCount: number;
+  colleagueResponsibilityActivitiesCount: number;
+  colleaguePartnershipActivitiesCount: number;
+  taughtGroupsSemesterS1: number;
+  taughtGroupsSemesterS2: number;
+  surveillancesSemesterS1: number;
+  surveillancesSemesterS2: number;
+  surveillanceBalanceGap: number;
+  currentGeneralScore: number;
+  historicalGeneralScoreMax: number;
+  historicalGeneralScoreAverage: number;
+  historicalGeneralScoreMin: number;
+  availableAcademicYears: string[];
+  yearlyPerformance: AcademicYearPerformanceSnapshot[];
 }
 
 export interface DepartmentDashboardResponse {

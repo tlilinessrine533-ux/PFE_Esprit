@@ -13,6 +13,7 @@ $mavenRepo = '..\.m2\repository'
 
 $backendHealthUrl = 'http://localhost:8081/api/health'
 $frontendUrl = 'http://localhost:4200'
+$frontendProxyHealthUrl = 'http://localhost:4200/api/health'
 
 function Test-Url {
     param(
@@ -53,6 +54,31 @@ function Wait-ForStableUrl {
     }
 
     return $false
+}
+
+function Test-FrontendApiProxy {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string] $Url
+    )
+
+    try {
+        $response = Invoke-WebRequest -UseBasicParsing -Uri $Url -TimeoutSec 5
+        $contentType = [string] $response.Headers['Content-Type']
+        $content = [string] $response.Content
+
+        if ($contentType -like 'application/json*') {
+            return $true
+        }
+
+        if ($content -match '"status"\s*:\s*"(UP|OK|up|ok)"') {
+            return $true
+        }
+
+        return $false
+    } catch {
+        return $false
+    }
 }
 
 function Get-ListeningProcessIds {
@@ -190,8 +216,23 @@ if (Test-Url -Url $backendHealthUrl) {
 }
 
 if (Test-Url -Url $frontendUrl) {
-    Write-Host 'Frontend already available on http://localhost:4200.'
-} else {
+    if (Test-FrontendApiProxy -Url $frontendProxyHealthUrl) {
+        Write-Host 'Frontend already available on http://localhost:4200 with API proxy enabled.'
+    } else {
+        Write-Host 'Frontend is running on port 4200, but API proxy is not active. Restarting frontend with proxy config...'
+        $frontendPids = Get-ListeningProcessIds -Port 4200
+        foreach ($processId in $frontendPids) {
+            try {
+                Stop-Process -Id $processId -Force -ErrorAction Stop
+                Write-Host "Stopped existing frontend process (PID $processId)."
+            } catch {
+                Write-Host "Warning: Failed to stop existing frontend process (PID $processId)."
+            }
+        }
+    }
+}
+
+if (-not (Test-Url -Url $frontendUrl) -or -not (Test-FrontendApiProxy -Url $frontendProxyHealthUrl)) {
     Write-Host 'Starting frontend and waiting for health check...'
     Set-Content -Path $frontendStdout -Value ''
     Set-Content -Path $frontendStderr -Value ''

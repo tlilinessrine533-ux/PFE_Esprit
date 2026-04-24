@@ -1,0 +1,2914 @@
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'canOpenHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:17:13:
+[37m      17 │         @if ([32mcanOpenHistoryExplorer[37m()) {
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toggleHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:21:21:
+[37m      21 │             (click)="[32mtoggleHistoryExplorer[37m()"
+         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:22:34:
+[37m      22 │             [attr.aria-expanded]="[32mshowHistoryExplorer[37m()"
+         ╵                                   [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showGeneralRankScale' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:46:7:
+[37m      46 │   @if ([32mshowGeneralRankScale[37m()) {
+         ╵        [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'canOpenHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:56:13:
+[37m      56 │         @if ([32mcanOpenHistoryExplorer[37m()) {
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toggleHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:57:81:
+[37m      57 │ ...k-history-button" type="button" (click)="[32mtoggleHistoryExplorer[37m()">
+         ╵                                             [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:66:21:
+[37m      66 │           <strong>{{ [32mformatPoints[37m(generalRankCurrentScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankCurrentScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:66:34:
+[37m      66 │ ...    <strong>{{ formatPoints([32mgeneralRankCurrentScore[37m()) }}</strong>
+         ╵                                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:70:21:
+[37m      70 │           <strong>{{ [32mformatPoints[37m(generalRankMaxScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankMaxScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:70:34:
+[37m      70 │           <strong>{{ formatPoints([32mgeneralRankMaxScore[37m()) }}</strong>
+         ╵                                   [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:74:21:
+[37m      74 │           <strong>{{ [32mformatPoints[37m(generalRankAverageScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankAverageScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:74:34:
+[37m      74 │ ...    <strong>{{ formatPoints([32mgeneralRankAverageScore[37m()) }}</strong>
+         ╵                                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:78:21:
+[37m      78 │           <strong>{{ [32mformatPoints[37m(generalRankMinScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankMinScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:78:34:
+[37m      78 │           <strong>{{ formatPoints([32mgeneralRankMinScore[37m()) }}</strong>
+         ╵                                   [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankPositionPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:84:56:
+[37m      84 │ ..."rank-scale-cursor" [style.left.%]="[32mgeneralRankPositionPercent[37m()">
+         ╵                                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showActivityDashboards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:110:7:
+[37m      110 │   @if ([32mshowActivityDashboards[37m()) {
+          ╵        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:117:21:
+[37m      117 │           <strong>{{ [32mteachingPermanentCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:120:73:
+[37m      120 │ ...l--permanent" [style.width.%]="[32mteachingPermanentPercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacataireCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:124:21:
+[37m      124 │           <strong>{{ [32mteachingVacataireCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacatairePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:127:73:
+[37m      127 │ ...l--vacataire" [style.width.%]="[32mteachingVacatairePercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionAcademicCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:137:23:
+[37m      137 │             <strong>{{ [32msupervisionAcademicCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionJuryCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:141:23:
+[37m      141 │             <strong>{{ [32msupervisionJuryCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:33:
+[37m      145 │ ...<strong [class.bad]="[32msupervisionBalanceGap[37m() > 0">{{ supervisi...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:65:
+[37m      145 │ ...pervisionBalanceGap() > 0">{{ [32msupervisionBalanceGap[37m() }}</strong>
+          ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:148:47:
+[37m      148 │ ...class="balance-status" [class.bad]="[32msupervisionBalanceGap[37m() > 0">
+          ╵                                        [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:149:13:
+[37m      149 │           {{ [32msupervisionBalanceGap[37m() === 0 ? 'Equilibre atteint.'...
+          ╵              [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:157:59:
+[37m      157 │ ...gauge-ring" [style.--gauge-value.%]="[32msurveillanceGaugePercent[37m()">
+          ╵                                         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:158:21:
+[37m      158 │             <span>{{ [32msurveillanceGaugePercent[37m() }}%</span>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:161:58:
+[37m      161 │ ...es</span><strong>{{ [32msurveillanceExpectedTotal[37m() }}</strong></div>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:162:64:
+[37m      162 │ ...sees</span><strong>{{ [32msurveillanceActualTotal[37m() }}</strong></div>
+          ╵                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:63:
+[37m      163 │ ...strong [class.bad]="[32msurveillanceBalanceGap[37m() > 0">{{ surveilla...
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:96:
+[37m      163 │ ...ceBalanceGap() > 0">{{ [32msurveillanceBalanceGap[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:167:51:
+[37m      167 │ ...upes</small><strong>{{ [32msurveillanceExpectedS1[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:168:57:
+[37m      168 │ ...lances</small><strong>{{ [32msurveillanceActualS1[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:169:51:
+[37m      169 │ ...upes</small><strong>{{ [32msurveillanceExpectedS2[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:170:57:
+[37m      170 │ ...lances</small><strong>{{ [32msurveillanceActualS2[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'activityComparisonCards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:174:20:
+[37m      174 │       @for (card of [32mactivityComparisonCards[37m(); track card.key) {
+          ╵                     [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonTeacherPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:190:58:
+[37m      190 │ ...son-fill" [style.width.%]="[32mcomparisonTeacherPercent[37m(card)"></div>
+          ╵                               [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonStatusLabel' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:192:44:
+[37m      192 │ ..."comparison-note">{{ [32mcomparisonStatusLabel[37m(card.teacherValue, ...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:337:7:
+[37m      337 │   @if ([32mshowHistoryExplorer[37m()) {
+          ╵        [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'closeHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:338:42:
+[37m      338 │     <div class="history-overlay" (click)="[32mcloseHistoryExplorer[37m()">
+          ╵                                           [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'closeHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:345:83:
+[37m      345 │ ...n" type="button" (click)="[32mcloseHistoryExplorer[37m()">Fermer</button>
+          ╵                              [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'availableAcademicYears' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:350:26:
+[37m      350 │             @for (year of [32mavailableAcademicYears[37m(); track year) {
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectedHistoryYear' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:354:37:
+[37m      354 │                 [class.is-selected]="[32mselectedHistoryYear[37m() === year"
+          ╵                                      [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectHistoryYear' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:355:25:
+[37m      355 │                 (click)="[32mselectHistoryYear[37m(year)"
+          ╵                          [32m~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectedYearSnapshot' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:363:17:
+[37m      363 │             @if ([32mselectedYearSnapshot[37m(); as snapshot) {
+          ╵                  [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectedYearSnapshot' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:363:17:
+[37m      363 │             @if ([32mselectedYearSnapshot[37m(); as snapshot) {
+          ╵                  [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'openSelectedHistoryYear' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:366:70:
+[37m      366 │ ...rimary-button" type="button" (click)="[32mopenSelectedHistoryYear[37m()">
+          ╵                                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:371:62:
+[37m      371 │ ...general</span><strong>{{ [32mformatPoints[37m(snapshot.generalScore) }...
+          ╵                             [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'canOpenHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:17:13:
+[37m      17 │         @if ([32mcanOpenHistoryExplorer[37m()) {
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toggleHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:21:21:
+[37m      21 │             (click)="[32mtoggleHistoryExplorer[37m()"
+         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:22:34:
+[37m      22 │             [attr.aria-expanded]="[32mshowHistoryExplorer[37m()"
+         ╵                                   [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showGeneralRankScale' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:46:7:
+[37m      46 │   @if ([32mshowGeneralRankScale[37m()) {
+         ╵        [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'canOpenHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:56:13:
+[37m      56 │         @if ([32mcanOpenHistoryExplorer[37m()) {
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toggleHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:57:81:
+[37m      57 │ ...k-history-button" type="button" (click)="[32mtoggleHistoryExplorer[37m()">
+         ╵                                             [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:66:21:
+[37m      66 │           <strong>{{ [32mformatPoints[37m(generalRankCurrentScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankCurrentScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:66:34:
+[37m      66 │ ...    <strong>{{ formatPoints([32mgeneralRankCurrentScore[37m()) }}</strong>
+         ╵                                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:70:21:
+[37m      70 │           <strong>{{ [32mformatPoints[37m(generalRankMaxScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankMaxScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:70:34:
+[37m      70 │           <strong>{{ formatPoints([32mgeneralRankMaxScore[37m()) }}</strong>
+         ╵                                   [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:74:21:
+[37m      74 │           <strong>{{ [32mformatPoints[37m(generalRankAverageScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankAverageScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:74:34:
+[37m      74 │ ...    <strong>{{ formatPoints([32mgeneralRankAverageScore[37m()) }}</strong>
+         ╵                                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:78:21:
+[37m      78 │           <strong>{{ [32mformatPoints[37m(generalRankMinScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankMinScore' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:78:34:
+[37m      78 │           <strong>{{ formatPoints([32mgeneralRankMinScore[37m()) }}</strong>
+         ╵                                   [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'generalRankPositionPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:84:56:
+[37m      84 │ ..."rank-scale-cursor" [style.left.%]="[32mgeneralRankPositionPercent[37m()">
+         ╵                                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showActivityDashboards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:110:7:
+[37m      110 │   @if ([32mshowActivityDashboards[37m()) {
+          ╵        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:117:21:
+[37m      117 │           <strong>{{ [32mteachingPermanentCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:120:73:
+[37m      120 │ ...l--permanent" [style.width.%]="[32mteachingPermanentPercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacataireCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:124:21:
+[37m      124 │           <strong>{{ [32mteachingVacataireCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacatairePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:127:73:
+[37m      127 │ ...l--vacataire" [style.width.%]="[32mteachingVacatairePercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionAcademicCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:137:23:
+[37m      137 │             <strong>{{ [32msupervisionAcademicCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionJuryCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:141:23:
+[37m      141 │             <strong>{{ [32msupervisionJuryCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:33:
+[37m      145 │ ...<strong [class.bad]="[32msupervisionBalanceGap[37m() > 0">{{ supervisi...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:65:
+[37m      145 │ ...pervisionBalanceGap() > 0">{{ [32msupervisionBalanceGap[37m() }}</strong>
+          ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:148:47:
+[37m      148 │ ...class="balance-status" [class.bad]="[32msupervisionBalanceGap[37m() > 0">
+          ╵                                        [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:149:13:
+[37m      149 │           {{ [32msupervisionBalanceGap[37m() === 0 ? 'Equilibre atteint.'...
+          ╵              [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:157:59:
+[37m      157 │ ...gauge-ring" [style.--gauge-value.%]="[32msurveillanceGaugePercent[37m()">
+          ╵                                         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:158:21:
+[37m      158 │             <span>{{ [32msurveillanceGaugePercent[37m() }}%</span>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:161:58:
+[37m      161 │ ...es</span><strong>{{ [32msurveillanceExpectedTotal[37m() }}</strong></div>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:162:64:
+[37m      162 │ ...sees</span><strong>{{ [32msurveillanceActualTotal[37m() }}</strong></div>
+          ╵                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:63:
+[37m      163 │ ...strong [class.bad]="[32msurveillanceBalanceGap[37m() > 0">{{ surveilla...
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:96:
+[37m      163 │ ...ceBalanceGap() > 0">{{ [32msurveillanceBalanceGap[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:167:51:
+[37m      167 │ ...upes</small><strong>{{ [32msurveillanceExpectedS1[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:168:57:
+[37m      168 │ ...lances</small><strong>{{ [32msurveillanceActualS1[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:169:51:
+[37m      169 │ ...upes</small><strong>{{ [32msurveillanceExpectedS2[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:170:57:
+[37m      170 │ ...lances</small><strong>{{ [32msurveillanceActualS2[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'activityComparisonCards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:174:20:
+[37m      174 │       @for (card of [32mactivityComparisonCards[37m(); track card.key) {
+          ╵                     [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonTeacherPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:190:58:
+[37m      190 │ ...son-fill" [style.width.%]="[32mcomparisonTeacherPercent[37m(card)"></div>
+          ╵                               [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonStatusLabel' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:192:44:
+[37m      192 │ ..."comparison-note">{{ [32mcomparisonStatusLabel[37m(card.teacherValue, ...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:337:7:
+[37m      337 │   @if ([32mshowHistoryExplorer[37m()) {
+          ╵        [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'closeHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:338:42:
+[37m      338 │     <div class="history-overlay" (click)="[32mcloseHistoryExplorer[37m()">
+          ╵                                           [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'closeHistoryExplorer' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:345:83:
+[37m      345 │ ...n" type="button" (click)="[32mcloseHistoryExplorer[37m()">Fermer</button>
+          ╵                              [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'availableAcademicYears' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:350:26:
+[37m      350 │             @for (year of [32mavailableAcademicYears[37m(); track year) {
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectedHistoryYear' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:354:37:
+[37m      354 │                 [class.is-selected]="[32mselectedHistoryYear[37m() === year"
+          ╵                                      [32m~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectHistoryYear' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:355:25:
+[37m      355 │                 (click)="[32mselectHistoryYear[37m(year)"
+          ╵                          [32m~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectedYearSnapshot' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:363:17:
+[37m      363 │             @if ([32mselectedYearSnapshot[37m(); as snapshot) {
+          ╵                  [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'selectedYearSnapshot' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:363:17:
+[37m      363 │             @if ([32mselectedYearSnapshot[37m(); as snapshot) {
+          ╵                  [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'openSelectedHistoryYear' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:366:70:
+[37m      366 │ ...rimary-button" type="button" (click)="[32mopenSelectedHistoryYear[37m()">
+          ╵                                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:371:62:
+[37m      371 │ ...general</span><strong>{{ [32mformatPoints[37m(snapshot.generalScore) }...
+          ╵                             [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'toggleHistoryExplorer' does not exist on type 'DashboardPageComponent'. Did you mean 'showHistoryExplorer'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:21:21:
+[37m      21 │             (click)="[32mtoggleHistoryExplorer[37m()"
+         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'toggleHistoryExplorer' does not exist on type 'DashboardPageComponent'. Did you mean 'showHistoryExplorer'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:57:81:
+[37m      57 │ ...k-history-button" type="button" (click)="[32mtoggleHistoryExplorer[37m()">
+         ╵                                             [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:66:21:
+[37m      66 │           <strong>{{ [32mformatPoints[37m(generalRankCurrentScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:70:21:
+[37m      70 │           <strong>{{ [32mformatPoints[37m(generalRankMaxScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:74:21:
+[37m      74 │           <strong>{{ [32mformatPoints[37m(generalRankAverageScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:78:21:
+[37m      78 │           <strong>{{ [32mformatPoints[37m(generalRankMinScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonTeacherPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:190:58:
+[37m      190 │ ...son-fill" [style.width.%]="[32mcomparisonTeacherPercent[37m(card)"></div>
+          ╵                               [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonStatusLabel' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:192:44:
+[37m      192 │ ..."comparison-note">{{ [32mcomparisonStatusLabel[37m(card.teacherValue, ...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'closeHistoryExplorer' does not exist on type 'DashboardPageComponent'. Did you mean 'canOpenHistoryExplorer'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:338:42:
+[37m      338 │     <div class="history-overlay" (click)="[32mcloseHistoryExplorer[37m()">
+          ╵                                           [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'closeHistoryExplorer' does not exist on type 'DashboardPageComponent'. Did you mean 'canOpenHistoryExplorer'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:345:83:
+[37m      345 │ ...n" type="button" (click)="[32mcloseHistoryExplorer[37m()">Fermer</button>
+          ╵                              [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'selectHistoryYear' does not exist on type 'DashboardPageComponent'. Did you mean 'selectedHistoryYear'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:355:25:
+[37m      355 │                 (click)="[32mselectHistoryYear[37m(year)"
+          ╵                          [32m~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'openSelectedHistoryYear' does not exist on type 'DashboardPageComponent'. Did you mean 'selectedHistoryYear'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:366:70:
+[37m      366 │ ...rimary-button" type="button" (click)="[32mopenSelectedHistoryYear[37m()">
+          ╵                                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:371:62:
+[37m      371 │ ...general</span><strong>{{ [32mformatPoints[37m(snapshot.generalScore) }...
+          ╵                             [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'clampScalePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:192:16:
+[37m      192 │     return this.[32mclampScalePercent[37m(ratio);
+          ╵                 [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:66:21:
+[37m      66 │           <strong>{{ [32mformatPoints[37m(generalRankCurrentScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:70:21:
+[37m      70 │           <strong>{{ [32mformatPoints[37m(generalRankMaxScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:74:21:
+[37m      74 │           <strong>{{ [32mformatPoints[37m(generalRankAverageScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:78:21:
+[37m      78 │           <strong>{{ [32mformatPoints[37m(generalRankMinScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:371:62:
+[37m      371 │ ...general</span><strong>{{ [32mformatPoints[37m(snapshot.generalScore) }...
+          ╵                             [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'clampScalePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:192:16:
+[37m      192 │     return this.[32mclampScalePercent[37m(ratio);
+          ╵                 [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:66:21:
+[37m      66 │           <strong>{{ [32mformatPoints[37m(generalRankCurrentScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:70:21:
+[37m      70 │           <strong>{{ [32mformatPoints[37m(generalRankMaxScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:74:21:
+[37m      74 │           <strong>{{ [32mformatPoints[37m(generalRankAverageScore()) }}</s...
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:78:21:
+[37m      78 │           <strong>{{ [32mformatPoints[37m(generalRankMinScore()) }}</strong>
+         ╵                      [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2341: Property 'formatPoints' is private and only accessible within class 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:371:62:
+[37m      371 │ ...general</span><strong>{{ [32mformatPoints[37m(snapshot.generalScore) }...
+          ╵                             [32m~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:123:15:
+[37m      123 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'clampScalePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:192:16:
+[37m      192 │     return this.[32mclampScalePercent[37m(ratio);
+          ╵                 [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of TeachingPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/teaching/teaching-page.component.ts:72:46:
+[37m      72 │   imports: [ReactiveFormsModule, DecimalPipe, [32mChartPanelComponent[37m],
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of SupervisionPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/supervision/supervision-page.component.ts:29:46:
+[37m      29 │   imports: [ReactiveFormsModule, DecimalPipe, [32mChartPanelComponent[37m],
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of ResearchPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/research/research-page.component.ts:27:46:
+[37m      27 │   imports: [ReactiveFormsModule, DecimalPipe, [32mChartPanelComponent[37m],
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of EventsPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/events/events-page.component.ts:24:43:
+[37m      24 │   imports: [ReactiveFormsModule, DatePipe, [32mChartPanelComponent[37m],
+         ╵                                            [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'defaultAcademicYear' does not exist on type 'EventsPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/events/events-page.component.ts:44:46:
+[37m      44 │   readonly dashboardPeriodLabel = signal(this.[32mdefaultAcademicYear[37m());
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of EventsPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/events/events-page.component.ts:24:43:
+[37m      24 │   imports: [ReactiveFormsModule, DatePipe, [32mChartPanelComponent[37m],
+         ╵                                            [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'defaultAcademicYear' does not exist on type 'EventsPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/events/events-page.component.ts:44:46:
+[37m      44 │   readonly dashboardPeriodLabel = signal(this.[32mdefaultAcademicYear[37m());
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'compareAcademicYears' does not exist on type 'EventsPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/events/events-page.component.ts:135:11:
+[37m      135 │       this.[32mcompareAcademicYears[37m(left.periodLabel, right.periodLabel)
+          ╵            [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'refreshDashboardInsights' does not exist on type 'EventsPageComponent'. Did you mean 'dashboardInsights'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/events/events-page.component.ts:189:15:
+[37m      189 │           this.[32mrefreshDashboardInsights[37m(activities);
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'dashboardInsights' is declared here.
+
+    src/app/features/events/events-page.component.ts:41:11:
+[37m      41 │   readonly [32mdashboardInsights[37m = signal<PersonalDashboardResponse | ...
+         ╵            [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of EventsPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/events/events-page.component.ts:24:43:
+[37m      24 │   imports: [ReactiveFormsModule, DatePipe, [32mChartPanelComponent[37m],
+         ╵                                            [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of ExamSurveillancePageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:27:46:
+[37m      27 │   imports: [ReactiveFormsModule, DecimalPipe, [32mChartPanelComponent[37m],
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'defaultAcademicYear' does not exist on type 'ExamSurveillancePageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:48:46:
+[37m      48 │   readonly dashboardPeriodLabel = signal(this.[32mdefaultAcademicYear[37m());
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'compareAcademicYears' does not exist on type 'ExamSurveillancePageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:199:11:
+[37m      199 │       this.[32mcompareAcademicYears[37m(left.periodLabel, right.periodLabel)
+          ╵            [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of ExamSurveillancePageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:27:46:
+[37m      27 │   imports: [ReactiveFormsModule, DecimalPipe, [32mChartPanelComponent[37m],
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'defaultAcademicYear' does not exist on type 'ExamSurveillancePageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:48:46:
+[37m      48 │   readonly dashboardPeriodLabel = signal(this.[32mdefaultAcademicYear[37m());
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'compareAcademicYears' does not exist on type 'ExamSurveillancePageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:199:11:
+[37m      199 │       this.[32mcompareAcademicYears[37m(left.periodLabel, right.periodLabel)
+          ╵            [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'refreshDashboardInsights' does not exist on type 'ExamSurveillancePageComponent'. Did you mean 'dashboardInsights'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:251:15:
+[37m      251 │           this.[32mrefreshDashboardInsights[37m(activities);
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'dashboardInsights' is declared here.
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:45:11:
+[37m      45 │   readonly [32mdashboardInsights[37m = signal<PersonalDashboardResponse | ...
+         ╵            [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of ExamSurveillancePageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/exam-surveillance/exam-surveillance-page.component.ts:27:46:
+[37m      27 │   imports: [ReactiveFormsModule, DecimalPipe, [32mChartPanelComponent[37m],
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of ResponsibilitiesPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/responsibilities/responsibilities-page.component.ts:26:43:
+[37m      26 │   imports: [ReactiveFormsModule, DatePipe, [32mChartPanelComponent[37m],
+         ╵                                            [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'defaultAcademicYear' does not exist on type 'ResponsibilitiesPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/responsibilities/responsibilities-page.component.ts:47:46:
+[37m      47 │   readonly dashboardPeriodLabel = signal(this.[32mdefaultAcademicYear[37m());
+         ╵                                               [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'compareAcademicYears' does not exist on type 'ResponsibilitiesPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/responsibilities/responsibilities-page.component.ts:153:11:
+[37m      153 │       this.[32mcompareAcademicYears[37m(left.periodLabel, right.periodLabel)
+          ╵            [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'refreshDashboardInsights' does not exist on type 'ResponsibilitiesPageComponent'. Did you mean 'dashboardInsights'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/responsibilities/responsibilities-page.component.ts:207:15:
+[37m      207 │           this.[32mrefreshDashboardInsights[37m(activities);
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'dashboardInsights' is declared here.
+
+    src/app/features/responsibilities/responsibilities-page.component.ts:44:11:
+[37m      44 │   readonly [32mdashboardInsights[37m = signal<PersonalDashboardResponse | ...
+         ╵            [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: ChartPanelComponent is not used within the template of ResponsibilitiesPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/responsibilities/responsibilities-page.component.ts:26:43:
+[37m      26 │   imports: [ReactiveFormsModule, DatePipe, [32mChartPanelComponent[37m],
+         ╵                                            [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'ActivityComparisonCard'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:224:46:
+[37m      224 │ ...ivityComparisonCards = computed<[32mActivityComparisonCard[37m[]>(() => {
+          ╵                                    [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'ActivityComparisonCard'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:1024:33:
+[37m      1024 │   comparisonTeacherPercent(card: [32mActivityComparisonCard[37m) {
+           ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showActivityDashboards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:110:7:
+[37m      110 │   @if ([32mshowActivityDashboards[37m()) {
+          ╵        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:117:21:
+[37m      117 │           <strong>{{ [32mteachingPermanentCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:120:73:
+[37m      120 │ ...l--permanent" [style.width.%]="[32mteachingPermanentPercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacataireCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:124:21:
+[37m      124 │           <strong>{{ [32mteachingVacataireCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacatairePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:127:73:
+[37m      127 │ ...l--vacataire" [style.width.%]="[32mteachingVacatairePercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionAcademicCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:137:23:
+[37m      137 │             <strong>{{ [32msupervisionAcademicCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionJuryCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:141:23:
+[37m      141 │             <strong>{{ [32msupervisionJuryCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:33:
+[37m      145 │ ...<strong [class.bad]="[32msupervisionBalanceGap[37m() > 0">{{ supervisi...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:65:
+[37m      145 │ ...pervisionBalanceGap() > 0">{{ [32msupervisionBalanceGap[37m() }}</strong>
+          ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:148:47:
+[37m      148 │ ...class="balance-status" [class.bad]="[32msupervisionBalanceGap[37m() > 0">
+          ╵                                        [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:149:13:
+[37m      149 │           {{ [32msupervisionBalanceGap[37m() === 0 ? 'Equilibre atteint.'...
+          ╵              [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:157:59:
+[37m      157 │ ...gauge-ring" [style.--gauge-value.%]="[32msurveillanceGaugePercent[37m()">
+          ╵                                         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:158:21:
+[37m      158 │             <span>{{ [32msurveillanceGaugePercent[37m() }}%</span>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:161:58:
+[37m      161 │ ...es</span><strong>{{ [32msurveillanceExpectedTotal[37m() }}</strong></div>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:162:64:
+[37m      162 │ ...sees</span><strong>{{ [32msurveillanceActualTotal[37m() }}</strong></div>
+          ╵                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:63:
+[37m      163 │ ...strong [class.bad]="[32msurveillanceBalanceGap[37m() > 0">{{ surveilla...
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:96:
+[37m      163 │ ...ceBalanceGap() > 0">{{ [32msurveillanceBalanceGap[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:167:51:
+[37m      167 │ ...upes</small><strong>{{ [32msurveillanceExpectedS1[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:168:57:
+[37m      168 │ ...lances</small><strong>{{ [32msurveillanceActualS1[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:169:51:
+[37m      169 │ ...upes</small><strong>{{ [32msurveillanceExpectedS2[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:170:57:
+[37m      170 │ ...lances</small><strong>{{ [32msurveillanceActualS2[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'activityComparisonCards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:174:20:
+[37m      174 │       @for (card of [32mactivityComparisonCards[37m(); track card.key) {
+          ╵                     [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'compareAcademicYears' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:157:11:
+[37m      157 │       this.[32mcompareAcademicYears[37m(left.periodLabel, right.periodLabel)
+          ╵            [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:187:9:
+[37m      187 │     this.[32mbuildHistoryLineChartData[37m('Cours', (item) => item.totalT...
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:187:45:
+[37m      187 │ ...storyLineChartData('Cours', ([32mitem[37m) => item.totalTeachingActivi...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:190:9:
+[37m      190 │     this.[32mbuildHistoryLineChartData[37m('Encadrement', (item) => item....
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:190:51:
+[37m      190 │ ...ineChartData('Encadrement', ([32mitem[37m) => item.totalSupervisions, ...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:193:9:
+[37m      193 │     this.[32mbuildHistoryLineChartData[37m('Recherche', (item) => item.to...
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:193:49:
+[37m      193 │ ...yLineChartData('Recherche', ([32mitem[37m) => item.totalResearchActivi...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:196:9:
+[37m      196 │     this.[32mbuildHistoryLineChartData[37m('Evenement', (item) => item.to...
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:196:49:
+[37m      196 │ ...yLineChartData('Evenement', ([32mitem[37m) => item.totalEventActivitie...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:199:9:
+[37m      199 │     this.[32mbuildHistoryLineChartData[37m(
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:201:7:
+[37m      201 │       ([32mitem[37m) => item.totalExamSurveillanceActivities,
+          ╵        [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:207:9:
+[37m      207 │     this.[32mbuildHistoryLineChartData[37m(
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:209:7:
+[37m      209 │       ([32mitem[37m) => item.totalResponsibilityActivities,
+          ╵        [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:215:9:
+[37m      215 │     this.[32mbuildHistoryLineChartData[37m(
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:217:7:
+[37m      217 │       ([32mitem[37m) => item.totalPartnershipActivities,
+          ╵        [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'ActivityComparisonCard'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:978:33:
+[37m      978 │   comparisonTeacherPercent(card: [32mActivityComparisonCard[37m) {
+          ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showActivityDashboards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:110:7:
+[37m      110 │   @if ([32mshowActivityDashboards[37m()) {
+          ╵        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:117:21:
+[37m      117 │           <strong>{{ [32mteachingPermanentCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:120:73:
+[37m      120 │ ...l--permanent" [style.width.%]="[32mteachingPermanentPercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacataireCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:124:21:
+[37m      124 │           <strong>{{ [32mteachingVacataireCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacatairePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:127:73:
+[37m      127 │ ...l--vacataire" [style.width.%]="[32mteachingVacatairePercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionAcademicCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:137:23:
+[37m      137 │             <strong>{{ [32msupervisionAcademicCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionJuryCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:141:23:
+[37m      141 │             <strong>{{ [32msupervisionJuryCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:33:
+[37m      145 │ ...<strong [class.bad]="[32msupervisionBalanceGap[37m() > 0">{{ supervisi...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:65:
+[37m      145 │ ...pervisionBalanceGap() > 0">{{ [32msupervisionBalanceGap[37m() }}</strong>
+          ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:148:47:
+[37m      148 │ ...class="balance-status" [class.bad]="[32msupervisionBalanceGap[37m() > 0">
+          ╵                                        [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:149:13:
+[37m      149 │           {{ [32msupervisionBalanceGap[37m() === 0 ? 'Equilibre atteint.'...
+          ╵              [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:157:59:
+[37m      157 │ ...gauge-ring" [style.--gauge-value.%]="[32msurveillanceGaugePercent[37m()">
+          ╵                                         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:158:21:
+[37m      158 │             <span>{{ [32msurveillanceGaugePercent[37m() }}%</span>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:161:58:
+[37m      161 │ ...es</span><strong>{{ [32msurveillanceExpectedTotal[37m() }}</strong></div>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:162:64:
+[37m      162 │ ...sees</span><strong>{{ [32msurveillanceActualTotal[37m() }}</strong></div>
+          ╵                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:63:
+[37m      163 │ ...strong [class.bad]="[32msurveillanceBalanceGap[37m() > 0">{{ surveilla...
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:96:
+[37m      163 │ ...ceBalanceGap() > 0">{{ [32msurveillanceBalanceGap[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:167:51:
+[37m      167 │ ...upes</small><strong>{{ [32msurveillanceExpectedS1[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:168:57:
+[37m      168 │ ...lances</small><strong>{{ [32msurveillanceActualS1[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:169:51:
+[37m      169 │ ...upes</small><strong>{{ [32msurveillanceExpectedS2[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:170:57:
+[37m      170 │ ...lances</small><strong>{{ [32msurveillanceActualS2[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'activityComparisonCards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:174:20:
+[37m      174 │       @for (card of [32mactivityComparisonCards[37m(); track card.key) {
+          ╵                     [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonTeacherPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:190:58:
+[37m      190 │ ...son-fill" [style.width.%]="[32mcomparisonTeacherPercent[37m(card)"></div>
+          ╵                               [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonStatusLabel' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:192:44:
+[37m      192 │ ..."comparison-note">{{ [32mcomparisonStatusLabel[37m(card.teacherValue, ...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'compareAcademicYears' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:157:11:
+[37m      157 │       this.[32mcompareAcademicYears[37m(left.periodLabel, right.periodLabel)
+          ╵            [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:187:9:
+[37m      187 │     this.[32mbuildHistoryLineChartData[37m('Cours', (item) => item.totalT...
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:187:45:
+[37m      187 │ ...storyLineChartData('Cours', ([32mitem[37m) => item.totalTeachingActivi...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:190:9:
+[37m      190 │     this.[32mbuildHistoryLineChartData[37m('Encadrement', (item) => item....
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:190:51:
+[37m      190 │ ...ineChartData('Encadrement', ([32mitem[37m) => item.totalSupervisions, ...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:193:9:
+[37m      193 │     this.[32mbuildHistoryLineChartData[37m('Recherche', (item) => item.to...
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:193:49:
+[37m      193 │ ...yLineChartData('Recherche', ([32mitem[37m) => item.totalResearchActivi...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:196:9:
+[37m      196 │     this.[32mbuildHistoryLineChartData[37m('Evenement', (item) => item.to...
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:196:49:
+[37m      196 │ ...yLineChartData('Evenement', ([32mitem[37m) => item.totalEventActivitie...
+          ╵                                 [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:199:9:
+[37m      199 │     this.[32mbuildHistoryLineChartData[37m(
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:201:7:
+[37m      201 │       ([32mitem[37m) => item.totalExamSurveillanceActivities,
+          ╵        [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:207:9:
+[37m      207 │     this.[32mbuildHistoryLineChartData[37m(
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:209:7:
+[37m      209 │       ([32mitem[37m) => item.totalResponsibilityActivities,
+          ╵        [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'buildHistoryLineChartData' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:215:9:
+[37m      215 │     this.[32mbuildHistoryLineChartData[37m(
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.ts:217:7:
+[37m      217 │       ([32mitem[37m) => item.totalPartnershipActivities,
+          ╵        [32m~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'showActivityDashboards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:110:7:
+[37m      110 │   @if ([32mshowActivityDashboards[37m()) {
+          ╵        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:117:21:
+[37m      117 │           <strong>{{ [32mteachingPermanentCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingPermanentPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:120:73:
+[37m      120 │ ...l--permanent" [style.width.%]="[32mteachingPermanentPercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacataireCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:124:21:
+[37m      124 │           <strong>{{ [32mteachingVacataireCount[37m() }}</strong>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'teachingVacatairePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:127:73:
+[37m      127 │ ...l--vacataire" [style.width.%]="[32mteachingVacatairePercent[37m()"></div>
+          ╵                                   [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionAcademicCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:137:23:
+[37m      137 │             <strong>{{ [32msupervisionAcademicCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionJuryCount' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:141:23:
+[37m      141 │             <strong>{{ [32msupervisionJuryCount[37m() }}</strong>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:33:
+[37m      145 │ ...<strong [class.bad]="[32msupervisionBalanceGap[37m() > 0">{{ supervisi...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:145:65:
+[37m      145 │ ...pervisionBalanceGap() > 0">{{ [32msupervisionBalanceGap[37m() }}</strong>
+          ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:148:47:
+[37m      148 │ ...class="balance-status" [class.bad]="[32msupervisionBalanceGap[37m() > 0">
+          ╵                                        [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'supervisionBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:149:13:
+[37m      149 │           {{ [32msupervisionBalanceGap[37m() === 0 ? 'Equilibre atteint.'...
+          ╵              [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:157:59:
+[37m      157 │ ...gauge-ring" [style.--gauge-value.%]="[32msurveillanceGaugePercent[37m()">
+          ╵                                         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceGaugePercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:158:21:
+[37m      158 │             <span>{{ [32msurveillanceGaugePercent[37m() }}%</span>
+          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:161:58:
+[37m      161 │ ...es</span><strong>{{ [32msurveillanceExpectedTotal[37m() }}</strong></div>
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualTotal' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:162:64:
+[37m      162 │ ...sees</span><strong>{{ [32msurveillanceActualTotal[37m() }}</strong></div>
+          ╵                          [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:63:
+[37m      163 │ ...strong [class.bad]="[32msurveillanceBalanceGap[37m() > 0">{{ surveilla...
+          ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceBalanceGap' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:163:96:
+[37m      163 │ ...ceBalanceGap() > 0">{{ [32msurveillanceBalanceGap[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:167:51:
+[37m      167 │ ...upes</small><strong>{{ [32msurveillanceExpectedS1[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS1' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:168:57:
+[37m      168 │ ...lances</small><strong>{{ [32msurveillanceActualS1[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceExpectedS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:169:51:
+[37m      169 │ ...upes</small><strong>{{ [32msurveillanceExpectedS2[37m() }}</strong></div>
+          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'surveillanceActualS2' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:170:57:
+[37m      170 │ ...lances</small><strong>{{ [32msurveillanceActualS2[37m() }}</strong></div>
+          ╵                             [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'activityComparisonCards' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:174:20:
+[37m      174 │       @for (card of [32mactivityComparisonCards[37m(); track card.key) {
+          ╵                     [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonTeacherPercent' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:190:58:
+[37m      190 │ ...son-fill" [style.width.%]="[32mcomparisonTeacherPercent[37m(card)"></div>
+          ╵                               [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'comparisonStatusLabel' does not exist on type 'DashboardPageComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/dashboard/dashboard-page.component.html:192:44:
+[37m      192 │ ..."comparison-note">{{ [32mcomparisonStatusLabel[37m(card.teacherValue, ...
+          ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardPageComponent.
+
+    src/app/features/dashboard/dashboard-page.component.ts:112:15:
+[37m      112 │   templateUrl: [32m'./dashboard-page.component.html'[37m,
+          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m

@@ -169,6 +169,45 @@
       </section>
     }
 
+    <section class="panel activity-dashboard-panel">
+      <div class="activity-dashboard-head">
+        <div>
+          <p class="eyebrow">Dashboard activite</p>
+          <h2 class="section-title">Comparatif recherche enseignant vs collegues</h2>
+          <p class="activity-dashboard-subtitle">Annee universitaire {{ dashboardPeriodLabel() }}</p>
+        </div>
+        <span class="activity-dashboard-year">Recherche</span>
+      </div>
+
+      @if (dashboardInsightsError()) {
+        <p class="activity-dashboard-note activity-dashboard-note--error">{{ dashboardInsightsError() }}</p>
+      } @else if (dashboardInsightsLoading()) {
+        <p class="activity-dashboard-note">Chargement du dashboard recherche...</p>
+      } @else {
+        <p class="activity-dashboard-note">{{ researchComparisonNote() }}</p>
+      }
+
+      <div class="activity-dashboard-grid">
+        <app-chart-panel
+          title="Comparatif recherche"
+          subtitle="Mes recherches vs recherches de mes collegues."
+          type="bar"
+          [data]="researchComparisonChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+
+        <app-chart-panel
+          title="Evolution annuelle recherche"
+          subtitle="Historique de vos declarations de recherche."
+          type="line"
+          [data]="researchTrendChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+      </div>
+    </section>
+
     <section class="panel">
       <p class="eyebrow">Filtres</p>
       <div class="filter-grid">

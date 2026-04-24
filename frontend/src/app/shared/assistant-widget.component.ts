@@ -220,92 +220,106 @@ export class AssistantWidgetComponent {
     return message.id;
   }
 
-  getSections(message: AssistantChatMessage): ParsedSection[] {
-    if (message.response) {
-      const sections: ParsedSection[] = [
+getSections(message: AssistantChatMessage): ParsedSection[] {
+  if (message.response) {
+    const response = message.response as any;
+
+    if (response.answer) {
+      return [
         {
-          key: `${message.id}-summary`,
-          kind: 'summary',
-          label: 'Résumé',
-          lines: [message.response.summary],
-          list: false
-        },
-        {
-          key: `${message.id}-analysis`,
+          key: `${message.id}-answer`,
           kind: 'analysis',
-          label: 'Analyse',
-          lines: [message.response.analysis],
+          label: 'Réponse',
+          lines: [response.answer],
           list: false
-        },
-        {
-          key: `${message.id}-reco`,
-          kind: 'recommendation',
-          label: 'Recommandation',
-          lines: message.response.recommendations,
-          list: true
         }
       ];
-
-      if (message.response.risks.length > 0) {
-        sections.push({
-          key: `${message.id}-risk`,
-          kind: 'risk',
-          label: 'Risques',
-          lines: message.response.risks,
-          list: true
-        });
-      }
-
-      return sections;
     }
 
-    const source = message.text?.trim() ?? '';
-    if (!source) {
-      return [];
+    const sections: ParsedSection[] = [
+      {
+        key: `${message.id}-summary`,
+        kind: 'summary',
+        label: 'Résumé',
+        lines: [response.summary],
+        list: false
+      },
+      {
+        key: `${message.id}-analysis`,
+        kind: 'analysis',
+        label: 'Analyse',
+        lines: [response.analysis],
+        list: false
+      },
+      {
+        key: `${message.id}-reco`,
+        kind: 'recommendation',
+        label: 'Recommandation',
+        lines: response.recommendations ?? [],
+        list: true
+      }
+    ];
+
+    if ((response.risks ?? []).length > 0) {
+      sections.push({
+        key: `${message.id}-risk`,
+        kind: 'risk',
+        label: 'Risques',
+        lines: response.risks,
+        list: true
+      });
     }
 
-    const lines = source
-      .split(/\n+/)
-      .map((line) => line.trim())
-      .filter(Boolean);
-
-    const sections: ParsedSection[] = [];
-    let current: ParsedSection = {
-      key: `${message.id}-default`,
-      kind: 'analysis',
-      label: 'Analyse',
-      lines: [],
-      list: false
-    };
-
-    const pushCurrent = () => {
-      if (!current.lines.length) {
-        return;
-      }
-      current.list = current.lines.every((line) => /^[-•]/.test(line));
-      current.lines = current.lines.map((line) => line.replace(/^[-•]\s*/, ''));
-      sections.push({ ...current });
-    };
-
-    for (const line of lines) {
-      const detected = this.detectSection(line);
-      if (detected) {
-        pushCurrent();
-        current = {
-          key: `${message.id}-${detected.kind}-${sections.length}`,
-          kind: detected.kind,
-          label: detected.label,
-          lines: [line.replace(/^(\d+\.)?\s*(Résumé|Resume|Analyse|Recommandations?|Risques?)\s*:?/i, '').trim()].filter(Boolean),
-          list: false
-        };
-      } else {
-        current.lines.push(line);
-      }
-    }
-
-    pushCurrent();
-    return sections.length ? sections : [{ ...current }];
+    return sections;
   }
+
+  const source = message.text?.trim() ?? '';
+  if (!source) {
+    return [];
+  }
+
+  const lines = source
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const sections: ParsedSection[] = [];
+  let current: ParsedSection = {
+    key: `${message.id}-default`,
+    kind: 'analysis',
+    label: 'Analyse',
+    lines: [],
+    list: false
+  };
+
+  const pushCurrent = () => {
+    if (!current.lines.length) {
+      return;
+    }
+    current.list = current.lines.every((line) => /^[-•]/.test(line));
+    current.lines = current.lines.map((line) => line.replace(/^[-•]\s*/, ''));
+    sections.push({ ...current });
+  };
+
+  for (const line of lines) {
+    const detected = this.detectSection(line);
+    if (detected) {
+      pushCurrent();
+      current = {
+        key: `${message.id}-${detected.kind}-${sections.length}`,
+        kind: detected.kind,
+        label: detected.label,
+        lines: [line.replace(/^(\d+\.)?\s*(Résumé|Resume|Analyse|Recommandations?|Risques?)\s*:?/i, '').trim()].filter(Boolean),
+        list: false
+      };
+    } else {
+      current.lines.push(line);
+    }
+  }
+
+  pushCurrent();
+  return sections.length ? sections : [{ ...current }];
+}
 
   sectionClass(kind: ParsedSection['kind']) {
     switch (kind) {
@@ -323,9 +337,11 @@ export class AssistantWidgetComponent {
 
   getStats(message: AssistantChatMessage): StatCard[] {
     const text = this.messageText(message);
-    const detected = Array.from(text.matchAll(/\b\d{1,3}(?:[.,]\d+)?\b/g))
-      .map((match) => Number.parseFloat(match[0].replace(',', '.')))
-      .filter((value) => Number.isFinite(value));
+    const matches = [...text.matchAll(/\b\d{1,3}(?:[.,]\d+)?\b/g)] as RegExpMatchArray[];
+
+const detected = matches
+  .map((match) => Number.parseFloat(match[0].replace(',', '.')))
+  .filter((value) => Number.isFinite(value));
 
     const defaults: Record<AssistantRole, [number, number, number]> = {
       ENSEIGNANT: [74, 49, 63],
@@ -407,18 +423,26 @@ export class AssistantWidgetComponent {
     return null;
   }
 
-  private messageText(message: AssistantChatMessage) {
-    if (message.response) {
-      const body = [
-        message.response.summary,
-        message.response.analysis,
-        ...message.response.recommendations,
-        ...message.response.risks
-      ];
-      return body.join(' ');
+private messageText(message: AssistantChatMessage) {
+  if (message.response) {
+    const response = message.response as any;
+
+    if (response.answer) {
+      return response.answer;
     }
-    return message.text ?? message.question ?? '';
+
+    const body = [
+      response.summary,
+      response.analysis,
+      ...(response.recommendations ?? []),
+      ...(response.risks ?? [])
+    ];
+
+    return body.filter(Boolean).join(' ');
   }
+
+  return message.text ?? message.question ?? '';
+}
 
   private autoResize(element: HTMLTextAreaElement) {
     element.style.height = 'auto';

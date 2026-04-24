@@ -113,6 +113,64 @@
       </section>
     }
 
+    <section class="panel activity-dashboard-panel">
+      <div class="activity-dashboard-head">
+        <div>
+          <p class="eyebrow">Dashboard activite</p>
+          <h2 class="section-title">Equilibre groupes / surveillances et comparaison collegues</h2>
+          <p class="activity-dashboard-subtitle">Annee universitaire {{ dashboardPeriodLabel() }}</p>
+        </div>
+        <span class="activity-dashboard-year">Surveillance</span>
+      </div>
+
+      @if (dashboardInsightsError()) {
+        <p class="activity-dashboard-note activity-dashboard-note--error">{{ dashboardInsightsError() }}</p>
+      } @else if (dashboardInsightsLoading()) {
+        <p class="activity-dashboard-note">Chargement du dashboard surveillance...</p>
+      } @else {
+        <p class="activity-dashboard-note" [class.activity-dashboard-note--warning]="surveillanceBalanceGap() > 0">
+          {{ surveillanceDashboardNote() }} Couverture actuelle: {{ surveillanceGaugePercent() }}%.
+        </p>
+      }
+
+      <div class="activity-dashboard-grid">
+        <app-chart-panel
+          title="Jauge d'equilibre"
+          [subtitle]="'Groupes enseignes: ' + surveillanceExpectedTotal() + ' | Surveillances: ' + surveillanceActualTotal()"
+          type="doughnut"
+          [data]="surveillanceGaugeChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+
+        <app-chart-panel
+          title="Spread par semestre"
+          subtitle="Comparaison S1 et S2 des attentes vs realisations."
+          type="bar"
+          [data]="surveillanceSemesterChartData()"
+          [height]="280"
+        ></app-chart-panel>
+
+        <app-chart-panel
+          title="Comparatif surveillance"
+          subtitle="Mes surveillances vs surveillances de mes collegues."
+          type="bar"
+          [data]="surveillanceComparisonChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+
+        <app-chart-panel
+          title="Evolution annuelle surveillance"
+          subtitle="Historique de vos declarations de surveillance."
+          type="line"
+          [data]="surveillanceTrendChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+      </div>
+    </section>
+
     <section class="panel">
       <p class="eyebrow">Filtres</p>
       <div class="filter-grid">

@@ -1,4 +1,4 @@
-﻿<div class="page-shell dashboard-shell">
+<div class="page-shell dashboard-shell">
   @if (errorMessage()) {
     <div class="error-banner">{{ errorMessage() }}</div>
   }
@@ -14,7 +14,18 @@
         @if (user()?.departmentName) {
           <span class="topbar-chip">{{ user()?.departmentName }}</span>
         }
-        <span class="topbar-chip">Annee {{ periodLabel() }}</span>
+        @if (canOpenHistoryExplorer()) {
+          <button
+            class="topbar-chip topbar-chip--year"
+            type="button"
+            (click)="toggleHistoryExplorer()"
+            [attr.aria-expanded]="showHistoryExplorer()"
+          >
+            Annee {{ periodLabel() }}
+          </button>
+        } @else {
+          <span class="topbar-chip">Annee {{ periodLabel() }}</span>
+        }
         @if (lastUpdatedLabel()) {
           <span class="topbar-chip">Mis a jour {{ lastUpdatedLabel() }}</span>
         }
@@ -31,6 +42,56 @@
       </button>
     </div>
   </section>
+
+  @if (showGeneralRankScale()) {
+    <section class="panel rank-scale-panel">
+      <div class="panel-header rank-header">
+        <div>
+          <p class="eyebrow">Rang general</p>
+          <h2>Evolution comparee multi-activites</h2>
+          <p class="rank-subtitle">
+            Compare votre annee {{ periodLabel() }} a vos annees precedentes avec les reperes Min, Moy et Max.
+          </p>
+        </div>
+        @if (canOpenHistoryExplorer()) {
+          <button class="link-button rank-history-button" type="button" (click)="toggleHistoryExplorer()">
+            Historique complet
+          </button>
+        }
+      </div>
+
+      <div class="rank-metrics">
+        <article class="rank-metric rank-metric--active">
+          <span>Actuel</span>
+          <strong>{{ formatPoints(generalRankCurrentScore()) }}</strong>
+        </article>
+        <article class="rank-metric">
+          <span>Max</span>
+          <strong>{{ formatPoints(generalRankMaxScore()) }}</strong>
+        </article>
+        <article class="rank-metric">
+          <span>Moy</span>
+          <strong>{{ formatPoints(generalRankAverageScore()) }}</strong>
+        </article>
+        <article class="rank-metric">
+          <span>Min</span>
+          <strong>{{ formatPoints(generalRankMinScore()) }}</strong>
+        </article>
+      </div>
+
+      <div class="rank-scale-track">
+        <div class="rank-scale-rail"></div>
+        <span class="rank-scale-cursor" [style.left.%]="generalRankPositionPercent()">
+          <span class="rank-scale-dot"></span>
+        </span>
+      </div>
+      <div class="rank-scale-labels">
+        <span>Min</span>
+        <span>Moy</span>
+        <span>Max</span>
+      </div>
+    </section>
+  }
 
   @if (showBenchmarkChart()) {
     <section class="benchmark-radar-strip">
@@ -69,7 +130,6 @@
       [height]="280"
       [legend]="false"
     ></app-chart-panel>
-
   </section>
 
   <section class="dashboard-grid">
@@ -156,7 +216,6 @@
                 </a>
               }
             </div>
-
           }
         </article>
       }
@@ -186,5 +245,131 @@
       </article>
     </aside>
   </section>
-</div>
 
+  @if (showHistoryExplorer()) {
+    <div class="history-overlay" (click)="closeHistoryExplorer()">
+      <section class="history-panel" (click)="$event.stopPropagation()">
+        <header class="history-header">
+          <div>
+            <p class="eyebrow">Historique enseignant</p>
+            <h2>Selectionner une annee pour recharger tous les dashboards</h2>
+          </div>
+          <button class="ghost-button history-close-button" type="button" (click)="closeHistoryExplorer()">Fermer</button>
+        </header>
+
+        <div class="history-body">
+          <aside class="history-years">
+            @for (year of historyYears(); track year) {
+              <button
+                class="history-year-button"
+                type="button"
+                [class.is-selected]="selectedHistoryYear() === year"
+                (click)="selectHistoryYear(year)"
+              >
+                {{ year }}
+              </button>
+            }
+          </aside>
+
+          <div class="history-preview">
+            @if (selectedYearSnapshot(); as snapshot) {
+              <div class="history-preview-head">
+                <h3>Annee {{ snapshot.periodLabel }}</h3>
+                <button class="primary-button" type="button" (click)="openSelectedHistoryYear()">
+                  Afficher cette annee
+                </button>
+              </div>
+              <div class="history-preview-grid">
+                <article><span>Score general</span><strong>{{ formatPoints(snapshot.generalScore) }}</strong></article>
+                <article><span>Activites</span><strong>{{ snapshot.totalActivities }}</strong></article>
+                <article><span>Cours</span><strong>{{ snapshot.totalTeachingActivities }}</strong></article>
+                <article><span>Encadrements</span><strong>{{ snapshot.totalSupervisions }}</strong></article>
+                <article><span>Recherches</span><strong>{{ snapshot.totalResearchActivities }}</strong></article>
+                <article><span>Evenements</span><strong>{{ snapshot.totalEventActivities }}</strong></article>
+                <article><span>Surveillances</span><strong>{{ snapshot.totalExamSurveillanceActivities }}</strong></article>
+                <article><span>Responsabilites</span><strong>{{ snapshot.totalResponsibilityActivities }}</strong></article>
+                <article><span>Partenariats</span><strong>{{ snapshot.totalPartnershipActivities }}</strong></article>
+              </div>
+
+              <div class="history-dashboards-grid">
+                <app-chart-panel
+                  title="Cours"
+                  subtitle="Historique des declarations de cours."
+                  type="line"
+                  [data]="historyTeachingChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+
+                <app-chart-panel
+                  title="Encadrement"
+                  subtitle="Historique des declarations d'encadrement."
+                  type="line"
+                  [data]="historySupervisionChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+
+                <app-chart-panel
+                  title="Recherche"
+                  subtitle="Historique des declarations de recherche."
+                  type="line"
+                  [data]="historyResearchChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+
+                <app-chart-panel
+                  title="Evenement"
+                  subtitle="Historique des declarations d'evenements."
+                  type="line"
+                  [data]="historyEventChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+
+                <app-chart-panel
+                  title="Surveillance"
+                  subtitle="Historique des declarations de surveillance."
+                  type="line"
+                  [data]="historySurveillanceChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+
+                <app-chart-panel
+                  title="Responsabilite"
+                  subtitle="Historique des declarations de responsabilite."
+                  type="line"
+                  [data]="historyResponsibilityChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+
+                <app-chart-panel
+                  title="Partenariat"
+                  subtitle="Historique des declarations de partenariat."
+                  type="line"
+                  [data]="historyPartnershipChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+
+                <app-chart-panel
+                  title="Repartition annee selectionnee"
+                  subtitle="Distribution des declarations sur toutes les activites."
+                  type="bar"
+                  [data]="historySelectedYearDistributionChartData()"
+                  [height]="230"
+                  [legend]="false"
+                ></app-chart-panel>
+              </div>
+            } @else {
+              <p class="empty-state">Aucune annee historique n'est disponible.</p>
+            }
+          </div>
+        </div>
+      </section>
+    </div>
+  }
+</div>

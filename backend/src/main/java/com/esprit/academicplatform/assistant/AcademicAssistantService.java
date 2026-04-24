@@ -84,7 +84,13 @@ public AssistantChatResponse chat(String currentUserEmail, AssistantChatRequest 
 
         return new AssistantChatResponse(answer, List.of());
     }
+        Optional<AssistantChatResponse> dataAnswer = answerFromRealData(currentUser, request, language);
 
+        if (dataAnswer.isPresent()) {
+
+    return dataAnswer.get();
+
+}
     List<WebsiteKnowledgeEntry> knowledgeEntries = websiteKnowledgeService.getAll();
 
     List<Map.Entry<WebsiteKnowledgeEntry, Integer>> rankedEntries = knowledgeEntries.stream()
@@ -132,6 +138,52 @@ public AssistantChatResponse chat(String currentUserEmail, AssistantChatRequest 
     }
 
     return new AssistantChatResponse(answer, List.of());
+}
+private Optional<AssistantChatResponse> answerFromRealData(
+    User currentUser,
+    AssistantChatRequest request,
+    AssistantLanguage language
+) {
+    String question = request.question();
+    String normalized = normalizeLooseText(question);
+    String periodLabel = resolvePeriodLabel(request.periodLabel());
+    if (containsAny(normalized, "combien", "how many", "nombre")
+        && containsAny(normalized, "encadrement", "encadrements", "pfe", "supervision")) {
+
+        List<SupervisionActivity> supervisions =
+            supervisionActivityRepository.findByUserIdAndAcademicYearOrderByCreatedAtDesc(
+                currentUser.getId(),
+                periodLabel
+            );
+
+        String answer = message(
+            language,
+            "Vous avez ajouté " + supervisions.size() + " encadrement(s) pour l'année académique " + periodLabel + ".",
+            "You added " + supervisions.size() + " supervision activity(ies) for academic year " + periodLabel + "."
+        );
+
+        return Optional.of(new AssistantChatResponse(answer, List.of()));
+    }
+
+    if (containsAny(normalized, "combien", "how many", "nombre")
+        && containsAny(normalized, "cours", "enseignement", "teachings", "teaching")) {
+
+        List<TeachingActivity> teachings =
+            teachingActivityRepository.findByUserIdAndAcademicYearOrderByCreatedAtDesc(
+                currentUser.getId(),
+                periodLabel
+            );
+
+        String answer = message(
+            language,
+            "Vous avez ajouté " + teachings.size() + " cours/activité(s) d'enseignement pour l'année académique " + periodLabel + ".",
+            "You added " + teachings.size() + " teaching activity(ies) for academic year " + periodLabel + "."
+        );
+
+        return Optional.of(new AssistantChatResponse(answer, List.of()));
+    }
+
+    return Optional.empty();
 }
 
 

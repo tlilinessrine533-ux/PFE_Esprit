@@ -3,7 +3,9 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, i
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ChartData } from 'chart.js';
 import { forkJoin } from 'rxjs';
+import { PersonalDashboardResponse } from '../../core/models/dashboard.models';
 import {
   CreateSupervisionActivityPayload,
   JuryRole,
@@ -14,15 +16,17 @@ import {
 } from '../../core/models/supervision.models';
 import { ActivityStatus } from '../../core/models/shared.models';
 import { AuthService } from '../../core/services/auth.service';
+import { DashboardService } from '../../core/services/dashboard.service';
 import { SupervisionService } from '../../core/services/supervision.service';
 import { UiToastService } from '../../core/services/ui-toast.service';
 import { WorkflowService } from '../../core/services/workflow.service';
 import { extractErrorMessage } from '../../core/utils/http-error.util';
 import { scrollElementIntoViewOnNextFrame } from '../../core/utils/scroll.util';
+import { ChartPanelComponent } from '../../shared/chart-panel.component';
 
 @Component({
   selector: 'app-supervision-page',
-  imports: [ReactiveFormsModule, DecimalPipe],
+  imports: [ReactiveFormsModule, DecimalPipe, ChartPanelComponent],
   templateUrl: './supervision-page.component.html',
   styleUrl: './supervision-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -41,12 +45,17 @@ export class SupervisionPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly supervisionService = inject(SupervisionService);
+  private readonly dashboardService = inject(DashboardService);
   private readonly authService = inject(AuthService);
   private readonly toastService = inject(UiToastService);
   private readonly workflowService = inject(WorkflowService);
 
   readonly activities = signal<SupervisionActivityResponse[]>([]);
   readonly summary = signal<SupervisionSummaryResponse | null>(null);
+  readonly dashboardInsights = signal<PersonalDashboardResponse | null>(null);
+  readonly dashboardInsightsLoading = signal(false);
+  readonly dashboardInsightsError = signal('');
+  readonly dashboardPeriodLabel = signal(this.defaultAcademicYear());
   readonly loading = signal(false);
   readonly saving = signal(false);
   readonly errorMessage = signal('');
@@ -109,6 +118,65 @@ export class SupervisionPageComponent {
   readonly visiblePoints = computed(() =>
     this.displayedActivities().reduce((total, activity) => total + this.pointsForActivity(activity), 0)
   );
+  readonly supervisionBalanceGap = computed(() => this.dashboardInsights()?.supervisionBalanceGap ?? 0);
+  readonly supervisionDashboardNote = computed(() => {
+    const gap = this.supervisionBalanceGap();
+    if (gap === 0) {
+      return "Equilibre atteint entre l'encadrement academique et le jury.";
+    }
+    return `Desequilibre detecte: ecart de ${gap} declaration(s) entre les deux types.`;
+  });
+  readonly supervisionBalanceChartData = computed<ChartData<'bar'>>(() => {
+    const insights = this.dashboardInsights();
+    return {
+      labels: ['Encadrement academique', 'Jury (rapporteur + president)'],
+      datasets: [
+        {
+          label: 'Declarations',
+          data: [insights?.academicSupervisionsCount ?? 0, insights?.jurySupervisionsCount ?? 0],
+          backgroundColor: ['#1d4ed8', '#f97316'],
+          borderRadius: 10,
+          maxBarThickness: 60
+        }
+      ]
+    };
+  });
+  readonly supervisionComparisonChartData = computed<ChartData<'bar'>>(() => {
+    const insights = this.dashboardInsights();
+    return {
+      labels: ['Mes encadrements', 'Encadrements collegues'],
+      datasets: [
+        {
+          label: 'Declarations',
+          data: [insights?.totalSupervisions ?? 0, insights?.colleagueSupervisionsCount ?? 0],
+          backgroundColor: ['#dc2626', '#1d4ed8'],
+          borderRadius: 10,
+          maxBarThickness: 56
+        }
+      ]
+    };
+  });
+  readonly supervisionTrendChartData = computed<ChartData<'line'>>(() => {
+    const insights = this.dashboardInsights();
+    const sorted = [...(insights?.yearlyPerformance ?? [])].sort((left, right) =>
+      this.compareAcademicYears(left.periodLabel, right.periodLabel)
+    );
+
+    return {
+      labels: sorted.map((entry) => entry.periodLabel),
+      datasets: [
+        {
+          label: 'Encadrements',
+          data: sorted.map((entry) => Number(entry.totalSupervisions ?? 0)),
+          borderColor: '#0f766e',
+          backgroundColor: 'rgba(15, 118, 110, 0.18)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3
+        }
+      ]
+    };
+  });
 
   readonly createForm = this.formBuilder.nonNullable.group({
     supervisionType: ['PFE' as SupervisionType, [Validators.required]],
@@ -153,6 +221,7 @@ export class SupervisionPageComponent {
         next: ({ activities, summary }) => {
           this.activities.set(activities);
           this.summary.set(summary);
+          this.refreshDashboardInsights(activities);
           const currentSelectedId = this.selectedActivity()?.id;
           const nextSelected = activities.find((activity) => activity.id === currentSelectedId) ?? null;
           this.selectedActivity.set(nextSelected);
@@ -727,6 +796,59 @@ export class SupervisionPageComponent {
   private parseDateValue(value: string) {
     const parsed = Date.parse(value);
     return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
+  private refreshDashboardInsights(activities: SupervisionActivityResponse[]) {
+    const periodLabel = this.resolveDashboardPeriodLabel(activities.map((activity) => activity.academicYear));
+    this.dashboardPeriodLabel.set(periodLabel);
+    this.dashboardInsightsLoading.set(true);
+    this.dashboardInsightsError.set('');
+
+    this.dashboardService
+      .getPersonal(periodLabel)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (personalDashboard) => {
+          this.dashboardInsights.set(personalDashboard);
+          this.dashboardInsightsLoading.set(false);
+        },
+        error: () => {
+          this.dashboardInsights.set(null);
+          this.dashboardInsightsLoading.set(false);
+          this.dashboardInsightsError.set("Le dashboard d'encadrement n'a pas pu etre charge.");
+        }
+      });
+  }
+
+  private resolveDashboardPeriodLabel(periodCandidates: Array<string | null | undefined>) {
+    for (const candidate of periodCandidates) {
+      if (typeof candidate === 'string' && candidate.trim().length > 0) {
+        return candidate.trim();
+      }
+    }
+    return this.defaultAcademicYear();
+  }
+
+  private compareAcademicYears(left: string, right: string) {
+    const leftValue = this.academicYearSortKey(left);
+    const rightValue = this.academicYearSortKey(right);
+    if (leftValue !== rightValue) {
+      return leftValue - rightValue;
+    }
+    return left.localeCompare(right);
+  }
+
+  private academicYearSortKey(value: string) {
+    const [firstToken] = value.split('-');
+    const parsed = Number.parseInt(firstToken ?? '', 10);
+    return Number.isFinite(parsed) ? parsed : Number.MIN_SAFE_INTEGER;
+  }
+
+  private defaultAcademicYear() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const startsNewAcademicYear = today.getMonth() + 1 >= 8;
+    return startsNewAcademicYear ? `${year}-${year + 1}` : `${year - 1}-${year}`;
   }
 
   private normalizeQuantityForPayload(type: SupervisionType, quantityValue: number) {

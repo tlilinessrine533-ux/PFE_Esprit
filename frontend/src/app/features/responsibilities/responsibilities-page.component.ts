@@ -3,7 +3,9 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, i
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ChartData } from 'chart.js';
 import { forkJoin } from 'rxjs';
+import { PersonalDashboardResponse } from '../../core/models/dashboard.models';
 import {
   CreateResponsibilityActivityPayload,
   ResponsibilityActivityResponse,
@@ -11,15 +13,17 @@ import {
 } from '../../core/models/responsibility.models';
 import { ResponsibilityType, RoleType } from '../../core/models/shared.models';
 import { AuthService } from '../../core/services/auth.service';
+import { DashboardService } from '../../core/services/dashboard.service';
 import { ResponsibilityService } from '../../core/services/responsibility.service';
 import { UiToastService } from '../../core/services/ui-toast.service';
 import { WorkflowService } from '../../core/services/workflow.service';
 import { extractErrorMessage } from '../../core/utils/http-error.util';
 import { scrollElementIntoViewOnNextFrame } from '../../core/utils/scroll.util';
+import { ChartPanelComponent } from '../../shared/chart-panel.component';
 
 @Component({
   selector: 'app-responsibilities-page',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, ChartPanelComponent],
   templateUrl: './responsibilities-page.component.html',
   styleUrl: './responsibilities-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -30,12 +34,17 @@ export class ResponsibilitiesPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly responsibilityService = inject(ResponsibilityService);
+  private readonly dashboardService = inject(DashboardService);
   private readonly authService = inject(AuthService);
   private readonly toastService = inject(UiToastService);
   private readonly workflowService = inject(WorkflowService);
 
   readonly activities = signal<ResponsibilityActivityResponse[]>([]);
   readonly summary = signal<ResponsibilitySummaryResponse | null>(null);
+  readonly dashboardInsights = signal<PersonalDashboardResponse | null>(null);
+  readonly dashboardInsightsLoading = signal(false);
+  readonly dashboardInsightsError = signal('');
+  readonly dashboardPeriodLabel = signal(this.defaultAcademicYear());
   readonly loading = signal(false);
   readonly saving = signal(false);
   readonly errorMessage = signal('');
@@ -108,6 +117,57 @@ export class ResponsibilitiesPageComponent {
         }
       ).length
   );
+  readonly responsibilityComparisonNote = computed(() => {
+    const insights = this.dashboardInsights();
+    if (!insights) {
+      return '';
+    }
+
+    const gap = insights.totalResponsibilityActivities - insights.colleagueResponsibilityActivitiesCount;
+    if (gap === 0) {
+      return 'Parite atteinte avec les collegues dans cette activite.';
+    }
+    if (gap > 0) {
+      return `Vous avez ${gap} responsabilite(s) de plus que les collegues.`;
+    }
+    return `Vous avez ${Math.abs(gap)} responsabilite(s) de moins que les collegues.`;
+  });
+  readonly responsibilityComparisonChartData = computed<ChartData<'bar'>>(() => {
+    const insights = this.dashboardInsights();
+    return {
+      labels: ['Mes responsabilites', 'Responsabilites collegues'],
+      datasets: [
+        {
+          label: 'Declarations',
+          data: [insights?.totalResponsibilityActivities ?? 0, insights?.colleagueResponsibilityActivitiesCount ?? 0],
+          backgroundColor: ['#dc2626', '#1d4ed8'],
+          borderRadius: 10,
+          maxBarThickness: 56
+        }
+      ]
+    };
+  });
+  readonly responsibilityTrendChartData = computed<ChartData<'line'>>(() => {
+    const insights = this.dashboardInsights();
+    const sorted = [...(insights?.yearlyPerformance ?? [])].sort((left, right) =>
+      this.compareAcademicYears(left.periodLabel, right.periodLabel)
+    );
+
+    return {
+      labels: sorted.map((entry) => entry.periodLabel),
+      datasets: [
+        {
+          label: 'Responsabilites',
+          data: sorted.map((entry) => Number(entry.totalResponsibilityActivities ?? 0)),
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.2)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3
+        }
+      ]
+    };
+  });
 
   readonly createForm = this.formBuilder.nonNullable.group({
     responsibilityType: ['RESPONSABLE_FILIERE' as ResponsibilityType, [Validators.required]],
@@ -144,6 +204,7 @@ export class ResponsibilitiesPageComponent {
         next: ({ activities, summary }) => {
           this.activities.set(activities);
           this.summary.set(summary);
+          this.refreshDashboardInsights(activities);
           const currentSelectedId = this.selectedActivity()?.id;
           const nextSelected = activities.find((activity) => activity.id === currentSelectedId) ?? null;
           this.selectedActivity.set(nextSelected);
@@ -456,6 +517,59 @@ export class ResponsibilitiesPageComponent {
   private parseDateValue(value: string) {
     const parsed = Date.parse(value);
     return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
+  private refreshDashboardInsights(activities: ResponsibilityActivityResponse[]) {
+    const periodLabel = this.resolveDashboardPeriodLabel(activities.map((activity) => activity.academicYear));
+    this.dashboardPeriodLabel.set(periodLabel);
+    this.dashboardInsightsLoading.set(true);
+    this.dashboardInsightsError.set('');
+
+    this.dashboardService
+      .getPersonal(periodLabel)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (personalDashboard) => {
+          this.dashboardInsights.set(personalDashboard);
+          this.dashboardInsightsLoading.set(false);
+        },
+        error: () => {
+          this.dashboardInsights.set(null);
+          this.dashboardInsightsLoading.set(false);
+          this.dashboardInsightsError.set("Le dashboard responsabilite n'a pas pu etre charge.");
+        }
+      });
+  }
+
+  private resolveDashboardPeriodLabel(periodCandidates: Array<string | null | undefined>) {
+    for (const candidate of periodCandidates) {
+      if (typeof candidate === 'string' && candidate.trim().length > 0) {
+        return candidate.trim();
+      }
+    }
+    return this.defaultAcademicYear();
+  }
+
+  private compareAcademicYears(left: string, right: string) {
+    const leftValue = this.academicYearSortKey(left);
+    const rightValue = this.academicYearSortKey(right);
+    if (leftValue !== rightValue) {
+      return leftValue - rightValue;
+    }
+    return left.localeCompare(right);
+  }
+
+  private academicYearSortKey(value: string) {
+    const [firstToken] = value.split('-');
+    const parsed = Number.parseInt(firstToken ?? '', 10);
+    return Number.isFinite(parsed) ? parsed : Number.MIN_SAFE_INTEGER;
+  }
+
+  private defaultAcademicYear() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const startsNewAcademicYear = today.getMonth() + 1 >= 8;
+    return startsNewAcademicYear ? `${year}-${year + 1}` : `${year - 1}-${year}`;
   }
 
   private allowedTypeForRole(role: RoleType | null): ResponsibilityType | null {

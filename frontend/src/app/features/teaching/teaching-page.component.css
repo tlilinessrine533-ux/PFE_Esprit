@@ -32,6 +32,50 @@
   font-size: 1.35rem;
 }
 
+.activity-dashboard-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.activity-dashboard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.activity-dashboard-subtitle {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+}
+
+.activity-dashboard-year {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-alt);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.activity-dashboard-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.activity-dashboard-note--error {
+  color: #b42318;
+}
+
+.activity-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .toggle-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -293,6 +337,7 @@
   }
 
   .toggle-grid,
+  .activity-dashboard-grid,
   .performance-grid,
   .detail-layout,
   .detail-grid {
@@ -318,6 +363,11 @@
   .performance-panel-header {
     flex-direction: column;
     align-items: start;
+  }
+
+  .activity-dashboard-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

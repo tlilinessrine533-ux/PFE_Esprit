@@ -91,6 +91,45 @@
       </form>
     </section>
   } @else {
+    <section class="panel activity-dashboard-panel">
+      <div class="activity-dashboard-head">
+        <div>
+          <p class="eyebrow">Dashboard activite</p>
+          <h2 class="section-title">Comparatif evenement enseignant vs collegues</h2>
+          <p class="activity-dashboard-subtitle">Annee universitaire {{ dashboardPeriodLabel() }}</p>
+        </div>
+        <span class="activity-dashboard-year">Evenement</span>
+      </div>
+
+      @if (dashboardInsightsError()) {
+        <p class="activity-dashboard-note activity-dashboard-note--error">{{ dashboardInsightsError() }}</p>
+      } @else if (dashboardInsightsLoading()) {
+        <p class="activity-dashboard-note">Chargement du dashboard evenement...</p>
+      } @else {
+        <p class="activity-dashboard-note">{{ eventsComparisonNote() }}</p>
+      }
+
+      <div class="activity-dashboard-grid">
+        <app-chart-panel
+          title="Comparatif evenement"
+          subtitle="Mes evenements vs evenements de mes collegues."
+          type="bar"
+          [data]="eventsComparisonChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+
+        <app-chart-panel
+          title="Evolution annuelle evenement"
+          subtitle="Historique de vos declarations d'evenements."
+          type="line"
+          [data]="eventsTrendChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+      </div>
+    </section>
+
     <section class="panel">
       <p class="eyebrow">Filtres</p>
       <div class="filter-grid">

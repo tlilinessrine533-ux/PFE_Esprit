@@ -147,6 +147,56 @@
       </section>
     }
 
+    <section class="panel activity-dashboard-panel">
+      <div class="activity-dashboard-head">
+        <div>
+          <p class="eyebrow">Dashboard activite</p>
+          <h2 class="section-title">Equilibre et comparaison des encadrements</h2>
+          <p class="activity-dashboard-subtitle">Annee universitaire {{ dashboardPeriodLabel() }}</p>
+        </div>
+        <span class="activity-dashboard-year">Encadrement</span>
+      </div>
+
+      @if (dashboardInsightsError()) {
+        <p class="activity-dashboard-note activity-dashboard-note--error">{{ dashboardInsightsError() }}</p>
+      } @else if (dashboardInsightsLoading()) {
+        <p class="activity-dashboard-note">Chargement du dashboard d'encadrement...</p>
+      } @else {
+        <p class="activity-dashboard-note" [class.activity-dashboard-note--warning]="supervisionBalanceGap() > 0">
+          {{ supervisionDashboardNote() }}
+        </p>
+      }
+
+      <div class="activity-dashboard-grid">
+        <app-chart-panel
+          title="Spread d'equilibre academique / jury"
+          subtitle="Les deux categories doivent etre au meme niveau."
+          type="bar"
+          [data]="supervisionBalanceChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+
+        <app-chart-panel
+          title="Comparatif enseignant / collegues"
+          subtitle="Encadrements declares sur la periode active."
+          type="bar"
+          [data]="supervisionComparisonChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+
+        <app-chart-panel
+          title="Evolution historique encadrement"
+          subtitle="Tendance annuelle de vos encadrements."
+          type="line"
+          [data]="supervisionTrendChartData()"
+          [height]="280"
+          [legend]="false"
+        ></app-chart-panel>
+      </div>
+    </section>
+
     <section class="panel">
       <p class="eyebrow">Filtres</p>
       <div class="filter-grid">

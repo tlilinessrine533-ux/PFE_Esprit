@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ChartData } from 'chart.js';
 import { forkJoin, of } from 'rxjs';
 import {
+  AcademicYearPerformanceSnapshot,
   DepartmentDashboardResponse,
   GlobalDashboardResponse,
   PersonalDashboardResponse
@@ -125,6 +126,8 @@ export class DashboardPageComponent {
   private readonly toastService = inject(UiToastService);
 
   readonly periodLabel = signal('2025-2026');
+  readonly showHistoryExplorer = signal(false);
+  readonly selectedHistoryYear = signal<string | null>(null);
   readonly loading = signal(false);
   readonly errorMessage = signal('');
   readonly lastLoadedAt = signal<Date | null>(null);
@@ -139,9 +142,108 @@ export class DashboardPageComponent {
   readonly isAdministration = computed(() => this.authService.hasAnyRole('ADMINISTRATION'));
   readonly isDepartmentHead = computed(() => this.authService.hasAnyRole('CHEF_DEPARTEMENT'));
   readonly showRecentActivities = computed(() => !this.isAdministration());
+  readonly canOpenHistoryExplorer = computed(
+    () => !this.isAdministration() && !this.isDepartmentHead() && (this.availableAcademicYears().length > 0)
+  );
+  readonly showGeneralRankScale = computed(
+    () => !this.isAdministration() && !this.isDepartmentHead() && this.personalDashboard() != null
+  );
   readonly canViewPersonal = computed(() => this.authService.hasAnyRole('ENSEIGNANT'));
   readonly canViewDepartment = computed(() => this.isDepartmentHead());
   readonly canViewGlobal = computed(() => this.authService.hasAnyRole('ADMINISTRATION'));
+  readonly availableAcademicYears = computed(() => this.personalDashboard()?.availableAcademicYears ?? []);
+  readonly yearlyPerformanceHistory = computed<AcademicYearPerformanceSnapshot[]>(() =>
+    [...(this.personalDashboard()?.yearlyPerformance ?? [])].sort((left, right) =>
+      this.compareAcademicYears(left.periodLabel, right.periodLabel)
+    )
+  );
+  readonly selectedYearSnapshot = computed<AcademicYearPerformanceSnapshot | null>(() => {
+    const history = this.yearlyPerformanceHistory();
+    if (history.length === 0) {
+      return null;
+    }
+
+    const selectedYear = this.selectedHistoryYear() ?? this.periodLabel();
+    return history.find((item) => item.periodLabel === selectedYear) ?? null;
+  });
+  readonly historyYears = computed(() => this.yearlyPerformanceHistory().map((entry) => entry.periodLabel));
+  readonly generalRankCurrentScore = computed(() => this.personalDashboard()?.currentGeneralScore ?? 0);
+  readonly generalRankMaxScore = computed(() => this.personalDashboard()?.historicalGeneralScoreMax ?? 0);
+  readonly generalRankAverageScore = computed(() => this.personalDashboard()?.historicalGeneralScoreAverage ?? 0);
+  readonly generalRankMinScore = computed(() => this.personalDashboard()?.historicalGeneralScoreMin ?? 0);
+  readonly generalRankPositionPercent = computed(() => {
+    const current = this.generalRankCurrentScore();
+    const min = this.generalRankMinScore();
+    const max = this.generalRankMaxScore();
+
+    if (max <= min) {
+      return 50;
+    }
+
+    const ratio = ((current - min) / (max - min)) * 100;
+    return this.clampScalePercent(ratio);
+  });
+  readonly historyTeachingChartData = computed<ChartData<'line'>>(() =>
+    this.buildHistoryLineChartData('Cours', (item) => item.totalTeachingActivities, '#1d4ed8', 'rgba(29, 78, 216, 0.2)')
+  );
+  readonly historySupervisionChartData = computed<ChartData<'line'>>(() =>
+    this.buildHistoryLineChartData('Encadrement', (item) => item.totalSupervisions, '#ea580c', 'rgba(234, 88, 12, 0.2)')
+  );
+  readonly historyResearchChartData = computed<ChartData<'line'>>(() =>
+    this.buildHistoryLineChartData('Recherche', (item) => item.totalResearchActivities, '#7c3aed', 'rgba(124, 58, 237, 0.2)')
+  );
+  readonly historyEventChartData = computed<ChartData<'line'>>(() =>
+    this.buildHistoryLineChartData('Evenement', (item) => item.totalEventActivities, '#dc2626', 'rgba(220, 38, 38, 0.2)')
+  );
+  readonly historySurveillanceChartData = computed<ChartData<'line'>>(() =>
+    this.buildHistoryLineChartData(
+      'Surveillance',
+      (item) => item.totalExamSurveillanceActivities,
+      '#0f766e',
+      'rgba(15, 118, 110, 0.2)'
+    )
+  );
+  readonly historyResponsibilityChartData = computed<ChartData<'line'>>(() =>
+    this.buildHistoryLineChartData(
+      'Responsabilite',
+      (item) => item.totalResponsibilityActivities,
+      '#0369a1',
+      'rgba(3, 105, 161, 0.2)'
+    )
+  );
+  readonly historyPartnershipChartData = computed<ChartData<'line'>>(() =>
+    this.buildHistoryLineChartData(
+      'Partenariat',
+      (item) => item.totalPartnershipActivities,
+      '#be123c',
+      'rgba(190, 18, 60, 0.2)'
+    )
+  );
+  readonly historySelectedYearDistributionChartData = computed<ChartData<'bar'>>(() => {
+    const snapshot = this.selectedYearSnapshot();
+
+    return {
+      labels: ['Cours', 'Encadrement', 'Recherche', 'Evenement', 'Surveillance', 'Responsabilite', 'Partenariat'],
+      datasets: [
+        {
+          label: 'Declarations',
+          data: snapshot
+            ? [
+                snapshot.totalTeachingActivities,
+                snapshot.totalSupervisions,
+                snapshot.totalResearchActivities,
+                snapshot.totalEventActivities,
+                snapshot.totalExamSurveillanceActivities,
+                snapshot.totalResponsibilityActivities,
+                snapshot.totalPartnershipActivities
+              ]
+            : [0, 0, 0, 0, 0, 0, 0],
+          backgroundColor: ['#1d4ed8', '#ea580c', '#7c3aed', '#dc2626', '#0f766e', '#0369a1', '#be123c'],
+          borderRadius: 8
+        }
+      ]
+    };
+  });
   readonly dashboardSnapshot = computed<DashboardSnapshot>(() => {
     if (this.isAdministration()) {
       const global = this.globalDashboard();
@@ -778,6 +880,10 @@ export class DashboardPageComponent {
           this.globalDashboard.set(global);
           this.showAllOverviewSections.set(false);
           this.lastLoadedAt.set(new Date());
+          if (personal?.periodLabel) {
+            this.periodLabel.set(personal.periodLabel);
+            this.selectedHistoryYear.set(personal.periodLabel);
+          }
 
           if (!this.showRecentActivities()) {
             this.recentActivities.set([]);
@@ -836,6 +942,40 @@ export class DashboardPageComponent {
     }
 
     this.showAllOverviewSections.update((value) => !value);
+  }
+
+  toggleHistoryExplorer() {
+    if (!this.canOpenHistoryExplorer()) {
+      return;
+    }
+
+    if (!this.showHistoryExplorer()) {
+      const years = this.historyYears();
+      const activePeriod = this.periodLabel();
+      const defaultPeriod = years.includes(activePeriod) ? activePeriod : (years[years.length - 1] ?? null);
+      this.selectedHistoryYear.set(defaultPeriod);
+    }
+
+    this.showHistoryExplorer.update((value) => !value);
+  }
+
+  closeHistoryExplorer() {
+    this.showHistoryExplorer.set(false);
+  }
+
+  selectHistoryYear(periodLabel: string) {
+    this.selectedHistoryYear.set(periodLabel);
+  }
+
+  openSelectedHistoryYear() {
+    const selectedYear = this.selectedHistoryYear();
+    if (!selectedYear) {
+      return;
+    }
+
+    this.periodLabel.set(selectedYear);
+    this.showHistoryExplorer.set(false);
+    this.loadDashboard();
   }
 
   private buildActivityFeed(
@@ -1178,7 +1318,7 @@ export class DashboardPageComponent {
     return Number.isInteger(value) ? `${value}` : value.toFixed(1);
   }
 
-  private formatPoints(value: number) {
+  formatPoints(value: number) {
     return new Intl.NumberFormat('fr-FR', {
       minimumFractionDigits: 0,
       maximumFractionDigits: 2
@@ -1262,8 +1402,50 @@ export class DashboardPageComponent {
     };
   }
 
+  private buildHistoryLineChartData(
+    datasetLabel: string,
+    valueSelector: (item: AcademicYearPerformanceSnapshot) => number,
+    borderColor: string,
+    backgroundColor: string
+  ): ChartData<'line'> {
+    const ordered = this.yearlyPerformanceHistory();
+    return {
+      labels: ordered.map((item) => item.periodLabel),
+      datasets: [
+        {
+          label: datasetLabel,
+          data: ordered.map((item) => Number(valueSelector(item) ?? 0)),
+          borderColor,
+          backgroundColor,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3
+        }
+      ]
+    };
+  }
+
+  private compareAcademicYears(left: string, right: string) {
+    const leftValue = this.academicYearSortKey(left);
+    const rightValue = this.academicYearSortKey(right);
+    if (leftValue !== rightValue) {
+      return leftValue - rightValue;
+    }
+    return left.localeCompare(right);
+  }
+
+  private academicYearSortKey(value: string) {
+    const [firstToken] = value.split('-');
+    const parsed = Number.parseInt(firstToken ?? '', 10);
+    return Number.isFinite(parsed) ? parsed : Number.MIN_SAFE_INTEGER;
+  }
+
   private clampPercentage(value: number) {
     return Math.min(94, Math.max(6, value));
+  }
+
+  private clampScalePercent(value: number) {
+    return Math.min(96, Math.max(4, Math.round(value)));
   }
 }
 

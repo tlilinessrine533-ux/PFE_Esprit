@@ -3,6 +3,8 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, i
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ChartData } from 'chart.js';
+import { PersonalDashboardResponse } from '../../core/models/dashboard.models';
 import {
   CreateTeachingActivityPayload,
   PartnershipDeclarationType,
@@ -12,10 +14,12 @@ import {
 } from '../../core/models/teaching.models';
 import { SemesterType, TeachingMode } from '../../core/models/shared.models';
 import { AuthService } from '../../core/services/auth.service';
+import { DashboardService } from '../../core/services/dashboard.service';
 import { TeachingService } from '../../core/services/teaching.service';
 import { UiToastService } from '../../core/services/ui-toast.service';
 import { extractErrorMessage } from '../../core/utils/http-error.util';
 import { scrollElementIntoViewOnNextFrame } from '../../core/utils/scroll.util';
+import { ChartPanelComponent } from '../../shared/chart-panel.component';
 import { startWith } from 'rxjs';
 
 interface TeachingFormValue {
@@ -65,7 +69,7 @@ interface TeachingPointsRow {
 
 @Component({
   selector: 'app-teaching-page',
-  imports: [ReactiveFormsModule, DecimalPipe],
+  imports: [ReactiveFormsModule, DecimalPipe, ChartPanelComponent],
   templateUrl: './teaching-page.component.html',
   styleUrl: './teaching-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -76,10 +80,15 @@ export class TeachingPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly teachingService = inject(TeachingService);
+  private readonly dashboardService = inject(DashboardService);
   private readonly authService = inject(AuthService);
   private readonly toastService = inject(UiToastService);
 
   readonly activities = signal<TeachingActivityResponse[]>([]);
+  readonly dashboardInsights = signal<PersonalDashboardResponse | null>(null);
+  readonly dashboardInsightsLoading = signal(false);
+  readonly dashboardInsightsError = signal('');
+  readonly dashboardPeriodLabel = signal(this.defaultAcademicYear());
   readonly loading = signal(false);
   readonly saving = signal(false);
   readonly errorMessage = signal('');
@@ -199,6 +208,139 @@ export class TeachingPageComponent {
         (activity) => activity.status === 'VALIDEE_DEPARTEMENT' || activity.status === 'VALIDEE_FINALE'
       ).length
   );
+  readonly dashboardPrimaryChartTitle = computed(() =>
+    this.isPartnershipPage ? 'Partenariat: moi vs collegues' : 'Cours: vacataire vs permanent'
+  );
+  readonly dashboardPrimaryChartSubtitle = computed(() =>
+    this.isPartnershipPage
+      ? `Comparatif des declarations de partenariat (${this.dashboardPeriodLabel()}).`
+      : `Comparatif global des declarations de cours (${this.dashboardPeriodLabel()}).`
+  );
+  readonly dashboardTrendTitle = computed(() =>
+    this.isPartnershipPage ? 'Evolution des partenariats declares' : 'Evolution des cours declares'
+  );
+  readonly dashboardTrendSubtitle = computed(() =>
+    this.isPartnershipPage
+      ? "Historique annuel de vos declarations de partenariat."
+      : "Historique annuel de vos declarations d'enseignement."
+  );
+  readonly dashboardPrimaryNote = computed(() => {
+    const insights = this.dashboardInsights();
+    if (!insights) {
+      return '';
+    }
+
+    if (this.isPartnershipPage) {
+      const mine = insights.totalPartnershipActivities;
+      const colleagues = insights.colleaguePartnershipActivitiesCount;
+      const gap = mine - colleagues;
+      if (gap === 0) {
+        return 'Parite atteinte avec les autres enseignants.';
+      }
+      if (gap > 0) {
+        return `Vous avez ${gap} partenariat(s) de plus que vos collegues.`;
+      }
+      return `Vous avez ${Math.abs(gap)} partenariat(s) de moins que vos collegues.`;
+    }
+
+    const permanent = insights.teachingActivitiesPermanentTeachers;
+    const vacataire = insights.teachingActivitiesVacataireTeachers;
+    const total = permanent + vacataire;
+    if (total === 0) {
+      return 'Aucune declaration de cours sur cette annee.';
+    }
+
+    const dominantLabel = permanent >= vacataire ? 'permanents' : 'vacataires';
+    const dominantValue = Math.max(permanent, vacataire);
+    const dominantPercent = Math.round((dominantValue / total) * 100);
+    return `Dominance ${dominantLabel}: ${dominantPercent}% des declarations.`;
+  });
+  readonly teachingPrimaryChartData = computed<ChartData<'bar'>>(() => {
+    const insights = this.dashboardInsights();
+    if (this.isPartnershipPage) {
+      return {
+        labels: ['Mes partenariats', 'Partenariats collegues'],
+        datasets: [
+          {
+            label: 'Declarations',
+            data: [
+              insights?.totalPartnershipActivities ?? 0,
+              insights?.colleaguePartnershipActivitiesCount ?? 0
+            ],
+            backgroundColor: ['#dc2626', '#1d4ed8'],
+            borderRadius: 10,
+            maxBarThickness: 56
+          }
+        ]
+      };
+    }
+
+    return {
+      labels: ['Enseignants permanents', 'Enseignants vacataires'],
+      datasets: [
+        {
+          label: 'Declarations de cours',
+          data: [
+            insights?.teachingActivitiesPermanentTeachers ?? 0,
+            insights?.teachingActivitiesVacataireTeachers ?? 0
+          ],
+          backgroundColor: ['#1d4ed8', '#f59e0b'],
+          borderRadius: 10,
+          maxBarThickness: 56
+        }
+      ]
+    };
+  });
+  readonly teachingTrendChartData = computed<ChartData<'line'>>(() => {
+    const grouped = new Map<string, number>();
+
+    for (const activity of this.activities()) {
+      const activityYear = (activity.academicYear ?? '').trim();
+      if (!activityYear) {
+        continue;
+      }
+
+      const isPartnership = this.isPartnershipActivity(activity, false);
+      if (this.isPartnershipPage ? !isPartnership : isPartnership) {
+        continue;
+      }
+
+      grouped.set(activityYear, (grouped.get(activityYear) ?? 0) + 1);
+    }
+
+    if (grouped.size === 0) {
+      const insights = this.dashboardInsights();
+      if (insights) {
+        for (const snapshot of insights.yearlyPerformance ?? []) {
+          const value = this.isPartnershipPage
+            ? Number(snapshot.totalPartnershipActivities ?? 0)
+            : Math.max(
+                0,
+                Number(snapshot.totalTeachingActivities ?? 0) - Number(snapshot.totalPartnershipActivities ?? 0)
+              );
+          grouped.set(snapshot.periodLabel, value);
+        }
+      }
+    }
+
+    const labels = [...grouped.keys()].sort((left, right) => this.compareAcademicYears(left, right));
+    const values = labels.map((label) => grouped.get(label) ?? 0);
+
+    return {
+      labels,
+      datasets: [
+        {
+          label: this.isPartnershipPage ? 'Partenariats' : 'Cours',
+          data: values,
+          borderColor: this.isPartnershipPage ? '#dc2626' : '#1d4ed8',
+          backgroundColor: this.isPartnershipPage ? 'rgba(220, 38, 38, 0.2)' : 'rgba(29, 78, 216, 0.2)',
+          fill: true,
+          tension: 0.28,
+          pointRadius: 3
+        }
+      ]
+    };
+  });
 
   readonly createForm = this.formBuilder.nonNullable.group({
     programName: ['', [Validators.required]],
@@ -284,6 +426,7 @@ export class TeachingPageComponent {
         next: (activities) => {
           const scopedActivities = this.applyRouteActivityFilter(activities);
           this.activities.set(scopedActivities);
+          this.refreshDashboardInsights(scopedActivities);
           const currentSelectedId = this.selectedActivity()?.id;
           const nextSelected = scopedActivities.find((activity) => activity.id === currentSelectedId) ?? null;
           this.selectedActivity.set(nextSelected);
@@ -1085,6 +1228,59 @@ export class TeachingPageComponent {
     }
 
     return parsed;
+  }
+
+  private refreshDashboardInsights(activities: TeachingActivityResponse[]) {
+    const periodLabel = this.resolveDashboardPeriodLabel(activities.map((activity) => activity.academicYear));
+    this.dashboardPeriodLabel.set(periodLabel);
+    this.dashboardInsightsLoading.set(true);
+    this.dashboardInsightsError.set('');
+
+    this.dashboardService
+      .getPersonal(periodLabel)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (personalDashboard) => {
+          this.dashboardInsights.set(personalDashboard);
+          this.dashboardInsightsLoading.set(false);
+        },
+        error: () => {
+          this.dashboardInsights.set(null);
+          this.dashboardInsightsLoading.set(false);
+          this.dashboardInsightsError.set("Le dashboard d'activite n'a pas pu etre charge.");
+        }
+      });
+  }
+
+  private resolveDashboardPeriodLabel(periodCandidates: Array<string | null | undefined>) {
+    for (const candidate of periodCandidates) {
+      if (typeof candidate === 'string' && candidate.trim().length > 0) {
+        return candidate.trim();
+      }
+    }
+    return this.defaultAcademicYear();
+  }
+
+  private compareAcademicYears(left: string, right: string) {
+    const leftValue = this.academicYearSortKey(left);
+    const rightValue = this.academicYearSortKey(right);
+    if (leftValue !== rightValue) {
+      return leftValue - rightValue;
+    }
+    return left.localeCompare(right);
+  }
+
+  private academicYearSortKey(value: string) {
+    const [firstToken] = value.split('-');
+    const parsed = Number.parseInt(firstToken ?? '', 10);
+    return Number.isFinite(parsed) ? parsed : Number.MIN_SAFE_INTEGER;
+  }
+
+  private defaultAcademicYear() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const startsNewAcademicYear = today.getMonth() + 1 >= 8;
+    return startsNewAcademicYear ? `${year}-${year + 1}` : `${year - 1}-${year}`;
   }
 
   private scrollToDetailSection() {

@@ -1,6 +1,7 @@
 package com.esprit.academicplatform.dashboard.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record PersonalDashboardResponse(
     String periodLabel,
@@ -25,6 +26,32 @@ public record PersonalDashboardResponse(
     long totalSubmittedActivities,
     long totalValidatedActivities,
     long totalRejectedActivities,
-    long totalGeneratedReports
+    long totalGeneratedReports,
+    long totalEventActivities,
+    long totalExamSurveillanceActivities,
+    long totalResponsibilityActivities,
+    long totalPartnershipActivities,
+    long teachingActivitiesPermanentTeachers,
+    long teachingActivitiesVacataireTeachers,
+    long academicSupervisionsCount,
+    long jurySupervisionsCount,
+    long supervisionBalanceGap,
+    long colleagueSupervisionsCount,
+    long colleagueResearchActivitiesCount,
+    long colleagueEventActivitiesCount,
+    long colleagueExamSurveillanceActivitiesCount,
+    long colleagueResponsibilityActivitiesCount,
+    long colleaguePartnershipActivitiesCount,
+    long taughtGroupsSemesterS1,
+    long taughtGroupsSemesterS2,
+    long surveillancesSemesterS1,
+    long surveillancesSemesterS2,
+    long surveillanceBalanceGap,
+    BigDecimal currentGeneralScore,
+    BigDecimal historicalGeneralScoreMax,
+    BigDecimal historicalGeneralScoreAverage,
+    BigDecimal historicalGeneralScoreMin,
+    List<String> availableAcademicYears,
+    List<AcademicYearPerformanceSnapshot> yearlyPerformance
 ) {
 }
